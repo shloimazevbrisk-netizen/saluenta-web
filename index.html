@@ -3,33 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Saluenta | Everyday Care, Elevated</title>
-  <meta name="description" content="Healthcare essentials for home and clinic. Retail and wholesale.">
-  <meta name="theme-color" content="#FFFFFF">
+  <title>Saluenta | Medical Supplies for Clinic &amp; Home</title>
+  <meta name="description" content="Medical supplies and healthcare accessories for clinics, practices, resellers, and homes. Retail and wholesale.">
+  <meta name="theme-color" content="#F3F0EA">
   <link rel="canonical" href="https://saluenta.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Saluenta | Everyday Care, Elevated">
-  <meta property="og:description" content="Healthcare essentials for home and clinic. Retail and wholesale.">
+  <meta property="og:title" content="Saluenta | Medical Supplies for Clinic &amp; Home">
+  <meta property="og:description" content="Medical supplies and healthcare accessories. Retail and wholesale.">
   <meta property="og:url" content="https://saluenta.com/">
   <meta property="og:site_name" content="Saluenta">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+  <noscript><style>.rv,.hl>span{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="header" id="top">
     <div class="wrap header-in">
       <a class="logo" href="#top" aria-label="Saluenta home">Saluenta</a>
       <nav class="nav" id="nav" aria-label="Primary">
-        <a href="#shop">Shop</a>
-        <a href="#wholesale">Wholesale</a>
-        <a href="#contact">Contact</a>
-        <a class="btn btn-dark btn-pill nav-order" href="#contact" data-mode="retail">Order</a>
+        <a href="#shop"><span class="mono">01</span> Shop</a>
+        <a href="#wholesale"><span class="mono">02</span> Wholesale</a>
+        <a href="#contact"><span class="mono">03</span> Contact</a>
+        <a class="btn btn-ink nav-order" href="#contact" data-mode="retail">Order <span class="arr" aria-hidden="true">&rarr;</span></a>
       </nav>
       <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
     </div>
@@ -38,155 +39,153 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero">
-      <div class="wrap hero-in reveal">
-        <h1>Everyday care,<br>elevated.</h1>
-        <p class="sub">Healthcare essentials for home and clinic. Retail &amp; wholesale.</p>
-        <div class="hero-cta">
-          <a class="btn btn-dark" href="#shop">Shop Now</a>
-          <a class="btn btn-line" href="#wholesale" data-mode="wholesale">Wholesale Pricing</a>
+      <div class="wrap">
+        <div class="hero-meta mono">
+          <span>Saluenta — Medical supplies</span>
+          <span>Retail &amp; Wholesale</span>
+          <span>United States</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="hl"><span>Medical supplies,</span></span>
+          <span class="hl"><span>stripped to <em>what works.</em></span></span>
+        </h1>
+        <div class="hero-bottom">
+          <p class="hero-sub">Healthcare essentials for clinics, practices, and homes.</p>
+          <div class="hero-cta">
+            <a class="btn btn-ink" href="#shop">Shop Now <span class="arr" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-out" href="#wholesale" data-mode="wholesale">Wholesale Pricing <span class="arr" aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
       </div>
-      <div class="hero-art reveal" aria-hidden="true">
-        <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="ped" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1F1EF"/><stop offset="1" stop-color="#E6E6E3"/></linearGradient>
-            <linearGradient id="obj" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECECEA"/></linearGradient>
-            <linearGradient id="obj2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C1C1E"/><stop offset="1" stop-color="#0A0A0A"/></linearGradient>
-            <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".08"/></filter>
-          </defs>
-          <ellipse cx="600" cy="372" rx="470" ry="16" fill="#000" opacity=".04"/>
-          <!-- pouch -->
-          <g filter="url(#sh)">
-            <rect x="250" y="120" width="190" height="240" rx="34" fill="url(#obj)" stroke="#E3E3E0"/>
-            <path d="M250 190h190" stroke="#E3E3E0"/>
-            <rect x="318" y="146" width="54" height="6" rx="3" fill="#D6D6D2"/>
-            <circle cx="345" cy="276" r="30" fill="none" stroke="#D6D6D2" stroke-width="1.5"/>
-            <path d="M345 262v28M331 276h28" stroke="#CFCFCB" stroke-width="1.5" stroke-linecap="round"/>
-          </g>
-          <!-- bottle -->
-          <g filter="url(#sh)">
-            <rect x="520" y="70" width="160" height="290" rx="40" fill="url(#obj2)"/>
-            <rect x="556" y="40" width="88" height="40" rx="10" fill="#2A2A2C"/>
-            <rect x="546" y="170" width="108" height="96" rx="8" fill="#F7F7F5"/>
-            <path d="M566 206h68M566 222h44" stroke="#C9C9C5" stroke-width="3" stroke-linecap="round"/>
-          </g>
-          <!-- brace -->
-          <g filter="url(#sh)">
-            <path d="M790 150c0-40 30-64 70-64s70 24 70 64v120c0 52-30 90-70 90s-70-38-70-90Z" fill="url(#obj)" stroke="#E3E3E0"/>
-            <path d="M790 210c40 18 100 18 140 0M790 262c40 18 100 18 140 0" fill="none" stroke="#DADAD6" stroke-width="10" stroke-linecap="round"/>
-            <ellipse cx="860" cy="160" rx="34" ry="26" fill="#F3F3F1" stroke="#E3E3E0"/>
-          </g>
-        </svg>
+
+      <!-- Editorial index panel: the four focus categories, set as a studio contents list -->
+      <div class="wrap">
+        <div class="hero-panel" id="heroPanel">
+          <div class="panel-left" data-parallax="0.06">
+            <span class="mono panel-kicker">Index / Focus categories</span>
+            <ol class="panel-index">
+              <li><a href="#shop"><span class="mono">01</span><span>Temperature-Sensitive Care</span><span class="mono panel-arr">&rarr;</span></a></li>
+              <li><a href="#shop"><span class="mono">02</span><span>Orthopedic Support</span><span class="mono panel-arr">&rarr;</span></a></li>
+              <li><a href="#shop"><span class="mono">03</span><span>Recovery &amp; Therapy</span><span class="mono panel-arr">&rarr;</span></a></li>
+              <li><a href="#shop"><span class="mono">04</span><span>Daily Essentials</span><span class="mono panel-arr">&rarr;</span></a></li>
+            </ol>
+          </div>
+          <div class="panel-right">
+            <div class="panel-type" data-parallax="-0.08" aria-hidden="true">
+              <span>S</span><span>a</span><span>l</span><span>u</span><span>e</span><span>n</span><span>t</span><span>a</span>
+            </div>
+            <div class="panel-foot mono">
+              <span>Catalog opening soon</span>
+              <a href="mailto:sales@saluenta.com?subject=Line%20Sheet%20Request">Request line sheet &rarr;</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group"><span>Retail &amp; Wholesale</span><span>Authentic Brands</span><span>Fast US Fulfillment</span><span>Clinic &amp; Home Care</span><span>Direct Inquiries</span></div>
+        <div class="marquee-group"><span>Retail &amp; Wholesale</span><span>Authentic Brands</span><span>Fast US Fulfillment</span><span>Clinic &amp; Home Care</span><span>Direct Inquiries</span></div>
+      </div>
+    </div>
+    <p class="sr-only">Retail and wholesale. Authentic brands. Fast US fulfillment. Clinic and home care. Direct inquiries.</p>
 
     <!-- SHOP -->
     <section class="shop" id="shop">
       <div class="wrap">
-        <div class="shop-head reveal">
-          <h2>The collection.</h2>
-          <div class="toggle" role="tablist" aria-label="Shopping mode">
+        <div class="shop-head">
+          <div class="rv">
+            <span class="mono kicker">Collection</span>
+            <h2>Four categories.<br>One standard.</h2>
+          </div>
+          <div class="seg rv" role="tablist" aria-label="Shopping mode">
             <button type="button" role="tab" id="tabRetail" aria-selected="true" aria-controls="grid" data-mode="retail">Retail</button>
             <button type="button" role="tab" id="tabWholesale" aria-selected="false" aria-controls="grid" data-mode="wholesale">Wholesale</button>
-            <span class="toggle-ind" aria-hidden="true"></span>
+            <span class="seg-ind" aria-hidden="true"></span>
           </div>
         </div>
 
         <div class="grid" id="grid" role="tabpanel" aria-labelledby="tabRetail">
-          <article class="card reveal">
-            <div class="card-art" aria-hidden="true">
-              <svg viewBox="0 0 300 300">
-                <ellipse cx="150" cy="246" rx="80" ry="9" fill="#000" opacity=".05"/>
-                <rect x="92" y="52" width="116" height="186" rx="26" fill="#fff" stroke="#E2E2DF" stroke-width="1.5"/>
-                <path d="M92 100h116" stroke="#E2E2DF" stroke-width="1.5"/>
-                <rect x="132" y="72" width="36" height="5" rx="2.5" fill="#D4D4D0"/>
-                <rect x="124" y="140" width="22" height="70" rx="11" fill="#F1F1EF" stroke="#E2E2DF"/>
-                <rect x="154" y="128" width="22" height="82" rx="11" fill="#1A1A1A"/>
-              </svg>
+          <article class="tile tile-stone rv" style="--d:0s">
+            <div class="tile-top mono"><span>01</span><span>Category</span></div>
+            <div class="tile-word" aria-hidden="true" data-parallax="0.05">Cool</div>
+            <div class="tile-body">
+              <h3>Temperature-Sensitive Care</h3>
+              <p>Cooling and travel essentials.</p>
+              <a class="tile-cta" data-retail="Notify me" data-wholesale="Request wholesale sheet" href="#contact" data-mode="retail"><span>Notify me</span> <span class="arr" aria-hidden="true">&rarr;</span></a>
             </div>
-            <h3>Temperature-Sensitive Care</h3>
-            <p>Cooling and travel essentials.</p>
-            <a class="card-cta" data-retail="Notify Me" data-wholesale="Request Wholesale Sheet" href="#contact" data-mode="retail">Notify Me</a>
           </article>
 
-          <article class="card reveal">
-            <div class="card-art" aria-hidden="true">
-              <svg viewBox="0 0 300 300">
-                <ellipse cx="150" cy="250" rx="78" ry="9" fill="#000" opacity=".05"/>
-                <path d="M92 92c0-30 26-48 58-48s58 18 58 48v86c0 44-25 70-58 70s-58-26-58-70Z" fill="#fff" stroke="#E2E2DF" stroke-width="1.5"/>
-                <path d="M92 142c34 16 82 16 116 0M92 184c34 16 82 16 116 0" fill="none" stroke="#E6E6E3" stroke-width="9" stroke-linecap="round"/>
-                <ellipse cx="150" cy="104" rx="28" ry="21" fill="#F4F4F2" stroke="#E2E2DF" stroke-width="1.5"/>
-              </svg>
+          <article class="tile tile-ink rv" style="--d:.12s">
+            <div class="tile-top mono"><span>02</span><span>Category</span></div>
+            <div class="tile-word" aria-hidden="true" data-parallax="0.05">Brace</div>
+            <div class="tile-body">
+              <h3>Orthopedic Support</h3>
+              <p>Braces and supports for daily movement.</p>
+              <a class="tile-cta" data-retail="Notify me" data-wholesale="Request wholesale sheet" href="#contact" data-mode="retail"><span>Notify me</span> <span class="arr" aria-hidden="true">&rarr;</span></a>
             </div>
-            <h3>Orthopedic Support</h3>
-            <p>Braces and supports for daily movement.</p>
-            <a class="card-cta" data-retail="Notify Me" data-wholesale="Request Wholesale Sheet" href="#contact" data-mode="retail">Notify Me</a>
           </article>
 
-          <article class="card reveal">
-            <div class="card-art" aria-hidden="true">
-              <svg viewBox="0 0 300 300">
-                <ellipse cx="150" cy="236" rx="96" ry="9" fill="#000" opacity=".05"/>
-                <rect x="56" y="124" width="188" height="92" rx="46" fill="#fff" stroke="#E2E2DF" stroke-width="1.5"/>
-                <path d="M102 124v92M198 124v92" stroke="#ECECEA" stroke-width="1.5"/>
-                <path d="M78 196c30-60 114-60 144 0" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round"/>
-              </svg>
+          <article class="tile tile-clay rv" style="--d:.06s">
+            <div class="tile-top mono"><span>03</span><span>Category</span></div>
+            <div class="tile-word" aria-hidden="true" data-parallax="0.05">Recover</div>
+            <div class="tile-body">
+              <h3>Recovery &amp; Therapy</h3>
+              <p>Tools for rehab and recovery.</p>
+              <a class="tile-cta" data-retail="Notify me" data-wholesale="Request wholesale sheet" href="#contact" data-mode="retail"><span>Notify me</span> <span class="arr" aria-hidden="true">&rarr;</span></a>
             </div>
-            <h3>Recovery &amp; Therapy</h3>
-            <p>Tools for rehab and recovery.</p>
-            <a class="card-cta" data-retail="Notify Me" data-wholesale="Request Wholesale Sheet" href="#contact" data-mode="retail">Notify Me</a>
           </article>
 
-          <article class="card reveal">
-            <div class="card-art" aria-hidden="true">
-              <svg viewBox="0 0 300 300">
-                <ellipse cx="150" cy="244" rx="90" ry="9" fill="#000" opacity=".05"/>
-                <path d="M70 112h160l-10 122H80Z" fill="#fff" stroke="#E2E2DF" stroke-width="1.5" stroke-linejoin="round"/>
-                <path d="M62 92h176v22H62Z" fill="#1A1A1A"/>
-                <rect x="124" y="160" width="52" height="8" rx="4" fill="#E2E2DF"/>
-              </svg>
+          <article class="tile tile-chalk rv" style="--d:.18s">
+            <div class="tile-top mono"><span>04</span><span>Category</span></div>
+            <div class="tile-word" aria-hidden="true" data-parallax="0.05">Daily</div>
+            <div class="tile-body">
+              <h3>Daily Essentials</h3>
+              <p>Everyday supplies for clinic and home.</p>
+              <a class="tile-cta" data-retail="Notify me" data-wholesale="Request wholesale sheet" href="#contact" data-mode="retail"><span>Notify me</span> <span class="arr" aria-hidden="true">&rarr;</span></a>
             </div>
-            <h3>Daily Essentials</h3>
-            <p>Everyday supplies for clinic and home.</p>
-            <a class="card-cta" data-retail="Notify Me" data-wholesale="Request Wholesale Sheet" href="#contact" data-mode="retail">Notify Me</a>
           </article>
         </div>
-        <p class="shop-note reveal">Catalog opening soon.</p>
+        <p class="shop-note mono rv">Catalog opening soon.</p>
       </div>
     </section>
 
-    <!-- TRUST -->
-    <section class="trust" aria-label="Why Saluenta">
-      <div class="wrap trust-in reveal">
-        <span>Authentic Brands</span>
-        <span>US Fulfillment</span>
-        <span>Retail &amp; Bulk Orders</span>
-      </div>
-    </section>
-
-    <!-- INQUIRY -->
-    <section class="buy" id="contact">
+    <!-- ORDER -->
+    <section class="order" id="contact">
       <span id="wholesale" class="anchor" aria-hidden="true"></span>
-      <div class="wrap buy-in reveal">
-        <h2 id="buyTitle">Ready to order?</h2>
-        <p class="sub" id="buySub">Tell us what you need. We'll reply personally.</p>
-        <div class="toggle toggle-lg" role="tablist" aria-label="Inquiry type">
-          <button type="button" role="tab" id="buyRetail" aria-selected="true" data-buy="retail">Retail</button>
-          <button type="button" role="tab" id="buyWholesale" aria-selected="false" data-buy="wholesale">Wholesale</button>
-          <span class="toggle-ind" aria-hidden="true"></span>
+      <div class="wrap order-grid">
+        <div class="order-left rv">
+          <span class="mono kicker light">Orders &amp; inquiries</span>
+          <div class="swap" id="buySwap">
+            <h2 id="buyTitle">Ready<br>to order?</h2>
+            <p class="order-sub" id="buySub">Tell us what you need. We reply personally.</p>
+          </div>
         </div>
-        <a class="btn btn-dark btn-lg" id="buyBtn" href="mailto:sales@saluenta.com?subject=Retail%20Order%20Inquiry">Order Inquiry</a>
-        <a class="mail" href="mailto:sales@saluenta.com">sales@saluenta.com</a>
+        <div class="order-right rv" style="--d:.12s">
+          <div class="seg seg-dark" role="tablist" aria-label="Inquiry type">
+            <button type="button" role="tab" id="buyRetail" aria-selected="true" data-buy="retail">Retail</button>
+            <button type="button" role="tab" id="buyWholesale" aria-selected="false" data-buy="wholesale">Wholesale</button>
+            <span class="seg-ind" aria-hidden="true"></span>
+          </div>
+          <a class="order-btn" id="buyBtn" href="mailto:sales@saluenta.com?subject=Retail%20Order%20Inquiry">
+            <span id="buyBtnText">Order inquiry</span><span class="arr" aria-hidden="true">&rarr;</span>
+          </a>
+          <dl class="order-mails mono">
+            <div><dt>Sales</dt><dd><a href="mailto:sales@saluenta.com">sales@saluenta.com</a></dd></div>
+            <div><dt>Suppliers</dt><dd><a href="mailto:purchasing@saluenta.com">purchasing@saluenta.com</a></dd></div>
+          </dl>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap footer-in">
+    <div class="wrap footer-in mono">
       <span>&copy; 2026 Saluenta</span>
       <span>saluenta.com</span>
       <a href="mailto:sales@saluenta.com">sales@saluenta.com</a>
-      <a href="mailto:purchasing@saluenta.com">purchasing@saluenta.com <small>Suppliers</small></a>
       <button type="button" class="linklike" data-modal="privacy">Privacy</button>
       <button type="button" class="linklike" data-modal="terms">Terms</button>
     </div>
