@@ -13,6 +13,7 @@
   <meta property="og:description" content="Medical supplies and healthcare accessories. Retail and wholesale.">
   <meta property="og:url" content="https://saluenta.com/">
   <meta property="og:site_name" content="Saluenta">
+  <meta property="og:image" content="https://shloimazevbrisk-netizen.github.io/saluenta-web/assets/frio-hero.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -25,11 +26,12 @@
 
   <header class="header" id="top">
     <div class="wrap header-in">
-      <a class="logo" href="#top" aria-label="Saluenta home">Saluenta</a>
+      <a class="logo" href="#top" aria-label="Saluenta home"><img src="assets/saluenta-logo.png" alt="Saluenta" width="432" height="101"></a>
       <nav class="nav" id="nav" aria-label="Primary">
-        <a href="#shop"><span class="mono">01</span> Shop</a>
-        <a href="#wholesale"><span class="mono">02</span> Wholesale</a>
-        <a href="#contact"><span class="mono">03</span> Contact</a>
+        <a href="#featured"><span class="mono">01</span> Featured</a>
+        <a href="#shop"><span class="mono">02</span> Shop</a>
+        <a href="#wholesale"><span class="mono">03</span> Wholesale</a>
+        <a href="#contact"><span class="mono">04</span> Contact</a>
         <a class="btn btn-ink nav-order" href="#contact" data-mode="retail">Order <span class="arr" aria-hidden="true">&rarr;</span></a>
       </nav>
       <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
@@ -71,11 +73,11 @@
             </ol>
           </div>
           <div class="panel-right">
-            <div class="panel-type" data-parallax="-0.08" aria-hidden="true">
-              <span>S</span><span>a</span><span>l</span><span>u</span><span>e</span><span>n</span><span>t</span><span>a</span>
-            </div>
+            <a class="panel-photo" href="#featured" aria-label="See the featured FRIO Individual Cooling Wallet, Blue">
+              <img src="assets/frio-hero.jpg" srcset="assets/frio-hero-768.jpg 768w, assets/frio-hero.jpg 1152w" sizes="(max-width: 1100px) calc(100vw - 36px), 56vw" width="1152" height="864" alt="FRIO Individual Cooling Wallet in blue on a warm stone surface" fetchpriority="high" decoding="async">
+            </a>
             <div class="panel-foot mono">
-              <span>Catalog opening soon</span>
+              <span>Featured &mdash; FRIO Individual Cooling Wallet, Blue</span>
               <a href="mailto:sales@saluenta.com?subject=Line%20Sheet%20Request">Request line sheet &rarr;</a>
             </div>
           </div>
@@ -91,6 +93,38 @@
       </div>
     </div>
     <p class="sr-only">Retail and wholesale. Authentic brands. Fast US fulfillment. Clinic and home care. Direct inquiries.</p>
+
+    <!-- FEATURED -->
+    <section class="featured" id="featured">
+      <div class="wrap">
+        <div class="feat-head">
+          <div class="rv">
+            <span class="mono kicker">Featured focus</span>
+            <h2>FRIO Individual<br>Cooling Wallet &mdash; Blue</h2>
+          </div>
+          <div class="feat-intro rv" style="--d:.12s">
+            <p>A compact cooling wallet made to carry temperature-sensitive medication while traveling. Our current featured focus within Temperature-Sensitive Care.</p>
+            <a class="tile-cta" href="#contact" data-mode="retail"><span>Ask about this item</span> <span class="arr" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+
+        <div class="feat-gallery">
+          <figure class="feat-fig feat-main rv">
+            <img src="assets/frio-lifestyle.jpg" srcset="assets/frio-lifestyle-640.jpg 640w, assets/frio-lifestyle.jpg 1152w" sizes="(max-width: 860px) calc(100vw - 36px), 62vw" width="1152" height="864" alt="FRIO Individual Cooling Wallet in blue beside its cooling insert, a passport, and glasses on linen and stone" loading="lazy" decoding="async">
+            <figcaption class="mono"><span>01</span><span>Travel</span></figcaption>
+          </figure>
+          <figure class="feat-fig rv" style="--d:.12s">
+            <img src="assets/frio-detail.jpg" srcset="assets/frio-detail-640.jpg 640w, assets/frio-detail.jpg 1152w" sizes="(max-width: 860px) calc(100vw - 36px), 34vw" width="1152" height="864" alt="Close-up of the open FRIO Individual Cooling Wallet in blue, showing the textured cover and inner lining" loading="lazy" decoding="async">
+            <figcaption class="mono"><span>02</span><span>Detail</span></figcaption>
+          </figure>
+          <figure class="feat-fig rv" style="--d:.18s">
+            <img src="assets/frio-hero.jpg" srcset="assets/frio-hero-768.jpg 768w, assets/frio-hero.jpg 1152w" sizes="(max-width: 860px) calc(100vw - 36px), 34vw" width="1152" height="864" alt="FRIO Individual Cooling Wallet in blue, closed, with the FRIO Cooling Products label" loading="lazy" decoding="async">
+            <figcaption class="mono"><span>03</span><span>Studio</span></figcaption>
+          </figure>
+        </div>
+        <p class="shop-note mono rv">Product images are illustrative. Availability and pricing are confirmed on inquiry. FRIO is a trademark of its owner.</p>
+      </div>
+    </section>
 
     <!-- SHOP -->
     <section class="shop" id="shop">
@@ -183,6 +217,7 @@
 
   <footer class="footer">
     <div class="wrap footer-in mono">
+      <a class="footer-logo" href="#top" aria-label="Saluenta home"><img src="assets/saluenta-logo-light.png" alt="Saluenta" width="432" height="101" loading="lazy"></a>
       <span>&copy; 2026 Saluenta</span>
       <span>saluenta.com</span>
       <a href="mailto:sales@saluenta.com">sales@saluenta.com</a>
