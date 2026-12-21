@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track Your Order | Saluenta</title>
+  <meta name="description" content="Track a Saluenta order from order received to delivered.">
+  <meta name="theme-color" content="#F5F3EE">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://saluenta.com/track.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="track">
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header" class="header"></header>
+  <main id="main">
+    <section class="page">
+      <div class="wrap">
+        <h1>Track Your Order</h1>
+        <p class="page-sub">Enter your order number and the email you used at checkout to see where your order is.</p>
+        <form class="track-form" id="track-form" novalidate>
+          <div class="field"><label for="t-id">Order number</label><input id="t-id" name="order" placeholder="SAL-XXXXXX-XXXX" autocomplete="off"></div>
+          <div class="field"><label for="t-email">Email address</label><input id="t-email" name="email" type="email" placeholder="you@example.com" autocomplete="email"></div>
+          <button class="btn btn-ink" type="submit">Track Order</button>
+        </form>
+        <div id="track-result" aria-live="polite"></div>
+        <div class="track-result" id="track-stages">
+          <h2 style="font-size:1.4rem">How your order moves</h2>
+          <ol class="tracker" id="tracker-demo">
+            <li class="current">Order Received</li><li>Payment Verified</li><li>Sent to Fulfillment</li><li>Shipped with Carrier Tracking</li><li>Delivered</li>
+          </ol>
+          <p class="ship-note">Questions about an order? Email <a href="mailto:support@saluenta.com" style="text-decoration:underline">support@saluenta.com</a> with your order number. We reply within 1 business day.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer" class="footer"></footer>
+  <script src="assets/store.js"></script>
+  <script src="assets/track.js"></script>
+</body>
+</html>

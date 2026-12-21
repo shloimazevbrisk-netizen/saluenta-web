@@ -19,15 +19,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="home">
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="header" id="top">
-    <div class="wrap header-in">
-      <a class="logo" href="#top" aria-label="Saluenta home"><img src="assets/saluenta-logo-transparent.png" alt="Saluenta" width="432" height="101"></a>
-      <a class="btn btn-outline header-contact" href="#contact">Contact Us</a>
-    </div>
-  </header>
+  <header id="site-header" class="header"></header>
 
   <main id="main">
     <!-- HERO -->
@@ -36,7 +31,7 @@
         <div class="hero-copy">
           <h1>Everyday diabetes &amp; home health supplies.</h1>
           <p class="hero-sub">Insulin cooling wallets and patches for glucose monitors, for pharmacies, clinics, and everyday shoppers. Easy to order, and shipped fast from the U.S.</p>
-          <a class="btn btn-ink btn-big" href="#contact">Get Wholesale Pricing</a>
+          <div class="home-actions"><a class="btn btn-ink btn-big" href="shop.html">Shop Supplies</a><a class="btn btn-outline btn-big" href="account.html?mode=create">Create a Free Account</a></div>
         </div>
         <figure class="hero-media">
           <img src="assets/frio-hero.jpg" srcset="assets/frio-hero-768.jpg 768w, assets/frio-hero.jpg 1152w" sizes="(max-width: 860px) calc(100vw - 40px), 46vw" width="1152" height="864" alt="FRIO Individual Cooling Wallet in blue on a warm stone surface" fetchpriority="high" decoding="async">
@@ -67,6 +62,33 @@
           <li>Fast shipping from the United States</li>
           <li>Clear wholesale prices by email, with no hassle</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="home-shop" id="shop">
+      <div class="wrap">
+        <h2>Shop Our Products</h2>
+        <p class="lead">Add items to your cart, or open any product to see full details and pricing.</p>
+        <div class="grid" id="home-grid"></div>
+        <p class="prelaunch" id="home-prelaunch"></p>
+      </div>
+    </section>
+
+    <!-- ACCOUNTS -->
+    <section class="contact" id="accounts">
+      <div class="wrap">
+        <span class="pcard-cat">Saluenta accounts</span>
+        <h2>A free account. Lower prices every time you order.</h2>
+        <p class="lead">Create a free Saluenta account and pay member prices instead of guest prices, whether you are buying for yourself or stocking a pharmacy, clinic, or care facility.</p>
+        <ul class="why">
+          <li><strong>Member prices on every order.</strong> Signed-in members pay less than guests on the same products.</li>
+          <li><strong>Faster reorders.</strong> Your order history and saved shipping details are kept in your account.</li>
+          <li><strong>Wholesale pricing for pharmacies and clinics.</strong> Business accounts can see tiered volume pricing and order in larger quantities.</li>
+          <li><strong>A real person to help.</strong> Pharmacies and clinics can reach our sales team directly at <a href="mailto:sales@saluenta.com" style="text-decoration:underline">sales@saluenta.com</a>.</li>
+        </ul>
+        <div class="home-actions"><a class="btn btn-ink btn-big" href="account.html?mode=create">Create a free account</a><a class="btn btn-outline btn-big" href="account.html?mode=create&amp;type=business">Pharmacies &amp; clinics: open a business account</a></div>
+        <p style="margin-top:14px"><a href="account.html" style="text-decoration:underline">Already have an account? Sign in</a></p>
       </div>
     </section>
 
@@ -122,13 +144,10 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer-in">
-      <img src="assets/saluenta-logo-light-transparent.png" alt="Saluenta" width="432" height="101" loading="lazy">
-      <span>&copy; 2026 Saluenta</span>
-    </div>
-  </footer>
+  <footer id="site-footer" class="footer"></footer>
 
+  <script src="assets/store.js"></script>
+  <script src="assets/home.js"></script>
   <script>
   (function () {
     var form = document.getElementById('signup-form');
