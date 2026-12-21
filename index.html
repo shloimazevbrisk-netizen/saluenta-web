@@ -95,6 +95,31 @@
         </div>
       </div>
     </section>
+
+    <!-- EMAIL UPDATES -->
+    <section class="updates" id="updates">
+      <div class="wrap updates-in">
+        <h2>Get Saluenta Updates</h2>
+        <p class="lead">Be the first to know about new diabetes &amp; daily care kits, restocks, and pharmacy offers.</p>
+
+        <form class="signup" id="signup-form" action="https://formsubmit.co/ajax/sales@saluenta.com" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="New Saluenta Updates Subscriber">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <div class="hp" aria-hidden="true">
+            <label for="signup-company">Company</label>
+            <input type="text" id="signup-company" name="_honey" tabindex="-1" autocomplete="off">
+          </div>
+          <label class="signup-label" for="signup-email">Email address</label>
+          <div class="signup-row">
+            <input class="signup-input" type="email" id="signup-email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required aria-describedby="signup-msg">
+            <button class="btn btn-ink signup-btn" type="submit">Join Updates</button>
+          </div>
+          <p class="signup-msg" id="signup-msg" role="status" aria-live="polite"></p>
+          <p class="signup-note">No spam. Unsubscribe anytime by replying to any update.</p>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -103,5 +128,71 @@
       <span>&copy; 2026 Saluenta</span>
     </div>
   </footer>
+
+  <script>
+  (function () {
+    var form = document.getElementById('signup-form');
+    if (!form) return;
+    var input = document.getElementById('signup-email');
+    var btn = form.querySelector('.signup-btn');
+    var msg = document.getElementById('signup-msg');
+    var honey = document.getElementById('signup-company');
+    var ENDPOINT = 'https://formsubmit.co/ajax/sales@saluenta.com';
+    var FALLBACK = 'Something went wrong. Please try again, or email sales@saluenta.com.';
+
+    function show(text, kind) {
+      msg.textContent = text;
+      msg.className = 'signup-msg' + (kind ? ' ' + kind : '');
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        show('Please enter a valid email address.', 'err');
+        input.focus();
+        return;
+      }
+      if (honey && honey.value) { // bot filled the hidden field
+        form.reset();
+        show("Thanks! You're on the list for Saluenta updates.", 'ok');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Joining\u2026';
+      show('', '');
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 90000);
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          email: email,
+          _subject: 'New Saluenta Updates Subscriber',
+          _captcha: 'false',
+          _template: 'table',
+          _honey: ''
+        }),
+        signal: ctrl ? ctrl.signal : undefined
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var ok = d && (d.success === true || d.success === 'true');
+          if (ok) {
+            form.reset();
+            show("Thanks! You're on the list for Saluenta updates.", 'ok');
+          } else {
+            show(FALLBACK, 'err');
+          }
+        })
+        .catch(function () { show(FALLBACK, 'err'); })
+        .then(function () {
+          clearTimeout(timer);
+          btn.disabled = false;
+          btn.textContent = 'Join Updates';
+        });
+    });
+  })();
+  </script>
 </body>
 </html>
