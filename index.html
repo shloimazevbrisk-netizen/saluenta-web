@@ -148,8 +148,13 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var email = input.value.trim();
+      if (!email) {
+        show('Please enter your email address.', 'err');
+        input.focus();
+        return;
+      }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        show('Please enter a valid email address.', 'err');
+        show('Please enter a valid email address, like name@example.com.', 'err');
         input.focus();
         return;
       }
@@ -162,7 +167,7 @@
       btn.textContent = 'Joining\u2026';
       show('', '');
       var ctrl = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 90000);
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
       fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },

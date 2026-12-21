@@ -91,6 +91,18 @@ h2{font-size:clamp(1.9rem,3.6vw,3rem)}
 .footer-in{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:.9rem}
 .footer img{display:block;height:26px;width:auto}
 
+/* Pressed / tap feedback */
+.btn,.card,.logo{-webkit-tap-highlight-color:rgba(168,90,58,.25);touch-action:manipulation}
+.card{cursor:pointer}
+.btn:active{transform:translateY(1px) scale(.985)}
+.btn-outline:active{background:var(--espresso);color:var(--chalk)}
+.btn-ink:active{background:var(--clay);border-color:var(--clay)}
+.card:active{background:var(--espresso);color:var(--chalk);transform:scale(.99)}
+.card:active .card-label{color:#E3A98F}
+.card:active .card-cta{color:#C4BBB0}
+.logo:active{opacity:.6}
+main{scroll-margin-top:72px}
+
 /* Phone */
 @media (max-width:860px){
   .hero{padding:32px 0 44px}
