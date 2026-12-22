@@ -1,10 +1,10 @@
-/* Saluenta native storefront — shared catalog, pricing, cart, member account, header/drawer.
+/* Saluenta native storefront :  shared catalog, pricing, cart, member account, header/drawer.
    Phase 1: catalog from data/products.json; cart + demo accounts in localStorage.
    Phase 2: same function names call Cloudflare Worker endpoints (see ARCHITECTURE.md). */
 (function () {
   'use strict';
 
-  var DISCLAIMER = 'Saluenta sells genuine OTC travel cooling &amp; personal care accessories only\u2014not prescription drugs, insulin, GLP-1 medications, or Rx-only devices, and is not an online pharmacy.';
+  var DISCLAIMER = 'Saluenta sells genuine OTC travel cooling &amp; personal care accessories only, not prescription drugs, insulin, GLP-1 medications, or Rx-only devices, and is not an online pharmacy.';
   var KEYS = { cart: 'saluenta_cart_v1', accounts: 'saluenta_accounts_v1', session: 'saluenta_session_v1', orders: 'saluenta_orders_v1', checkout: 'saluenta_checkout_v1' };
   var state = { catalog: null, products: [], config: null };
 
@@ -37,15 +37,16 @@
         return d; });
   }
   function getProduct(slug) {
-    for (var i = 0; i < state.products.length; i++) if (state.products[i].slug === slug) return state.products[i];
+    for (var i = 0; i < state.products.length; i++) if (state.products[i].slug === slug || (state.products[i].aliases || []).indexOf(slug) >= 0) return state.products[i];
     return null;
   }
+  function isWaitlist() { return !!(state.config && state.config.store_mode === 'waitlist'); }
   function inStock(p) { return !!p && p.stock_qty > 0; }
   function maxQty(p) { return Math.max(0, Math.min(p.stock_qty, p.max_order_qty || p.stock_qty)); }
 
   /* ---------- pricing ----------
      Guest: pays guest_price at any quantity.
-     Member (signed in): member retail (10% off) for 1–9 units, wholesale tiers at 10–24 and 25+. */
+     Member (signed in): member retail (10% off) for 1-9 units, wholesale tiers at 10-24 and 25+. */
   function tierFor(p, qty) {
     var tiers = p.pricing_tiers || [];
     for (var i = 0; i < tiers.length; i++) {
@@ -280,8 +281,8 @@
           '</div>' +
         '</div>' +
         '<div id="announce"></div>' +
-        (state.config && (state.config.store_mode === 'preview') ? '<div class="preview-bar">Preview store: card payments are not open yet. You can browse, build a cart, and send a wholesale invoice request.</div>' : '') +
-        (state.config && state.config.store_mode === 'waitlist' ? '<div class="preview-bar">We are restocking. Every item is open for wholesale inquiries at <a href="mailto:sales@saluenta.com">sales@saluenta.com</a>.</div>' : '');
+        (state.config && (state.config.store_mode === 'preview') ? '<div class="preview-bar">Catalog preview: browse supplies, create a free member account, or request wholesale pricing. Online card ordering opens as initial stock arrives.</div>' : '') +
+        (state.config && state.config.store_mode === 'waitlist' ? '<div class="preview-bar">Catalog preview: browse supplies, create a free member account, or request wholesale pricing. Online card ordering opens as initial stock arrives.</div>' : '');
     }
     var footer = document.getElementById('site-footer');
     if (footer) {
@@ -470,9 +471,9 @@
 
   /* Stock status text */
   function stockHTML(p) {
-    if (!inStock(p)) return '<span class="stock stock-out">Out of Stock</span>';
-    if (p.stock_qty <= 10) return '<span class="stock stock-low">In Stock &mdash; only ' + p.stock_qty + ' left</span>';
-    return '<span class="stock stock-in">In Stock &mdash; ' + p.stock_qty + ' available</span>';
+    if (!inStock(p)) return '<span class="stock stock-out">' + (isWaitlist() ? 'Out of Stock / Waitlist' : 'Out of Stock') + '</span>';
+    if (p.stock_qty <= 10) return '<span class="stock stock-low">In Stock, only ' + p.stock_qty + ' left</span>';
+    return '<span class="stock stock-in">In Stock, ' + p.stock_qty + ' available</span>';
   }
 
   /* Side-by-side guest vs member price block */
@@ -480,9 +481,19 @@
     qty = qty || 1;
     var member = Auth.isMember();
     var next = encodeURIComponent(location.pathname.split('/').pop() + location.search);
-    var preview = state.config && state.config.prelaunch_pricing ? ' <span class="preview-tag">Preview</span>' : '';
+    var preview = '';
+    if (!inStock(p) && isWaitlist()) {
+      var gw = p.guest_price;
+      var mw = ((p.pricing_tiers || [])[0] || {}).unit_price;
+      var dw = round2(gw - mw);
+      return '<div class="price-compare">' +
+        '<div class="pc-col' + (!member ? ' pc-active' : '') + '"><span class="pc-label">Guest price</span><span class="pc-price">' + money(gw) + '</span><span class="pc-sub">per unit</span></div>' +
+        '<div class="pc-col pc-member' + (member ? ' pc-active' : '') + '"><span class="pc-label">Member price</span><span class="pc-price">' + money(mw) + '</span><span class="pc-sub">per unit</span></div>' +
+        '</div>' +
+        '<p class="pc-note"><span class="stock stock-out">Out of Stock / Waitlist.</span> ' + (!member && dw > 0.004 ? 'Save ' + money(dw) + ' with a free Saluenta account. <a href="account.html?mode=create&next=' + next + '">Create a free account</a>. ' : '') + 'For wholesale pricing, email <a href="mailto:sales@saluenta.com?subject=Wholesale%20Pricing">sales@saluenta.com</a>.</p>';
+    }
     if (!inStock(p)) {
-      return '<div class="price-compare price-oos"><div class="pc-col"><span class="pc-label">Availability</span><span class="pc-price pc-oos">Out of Stock</span></div></div>' +
+      return '<div class="price-compare price-oos"><div class="pc-col"><span class="pc-label">Availability</span><span class="pc-price pc-oos">' + (isWaitlist() ? 'Out of Stock / Waitlist' : 'Out of Stock') + '</span></div></div>' +
         '<p class="pc-note">Out of stock right now. Email <a href="mailto:sales@saluenta.com?subject=Restock%20Question">sales@saluenta.com</a> to ask about the next restock.</p>';
     }
     var g = p.guest_price;
@@ -521,7 +532,7 @@
     var biz = isBusiness();
     var rows = '<tr><td>Guest (not signed in)</td><td>Any</td><td>' + money(p.guest_price) + '</td></tr>';
     (p.pricing_tiers || []).forEach(function (t) {
-      var range = t.max_qty == null ? t.min_qty + '+' : t.min_qty + '&ndash;' + t.max_qty;
+      var range = t.max_qty == null ? t.min_qty + '+' : t.min_qty + '-' + t.max_qty;
       var who = t.id === 'retail' ? 'Member price' : 'Business wholesale: ' + t.label;
       var price;
       if (t.id === 'retail') price = money(t.unit_price) + (member ? ' <span class="save-badge">Save ' + money(p.guest_price - t.unit_price) + '</span>' : '');
@@ -543,7 +554,7 @@
 
   window.Saluenta = {
     KEYS: KEYS, ready: ready, loadCatalog: loadCatalog, getProduct: getProduct, products: function () { return state.products; }, config: function () { return state.config; },
-    inStock: inStock, maxQty: maxQty, tierFor: tierFor, unitPrice: unitPrice, memberUnitPrice: memberUnitPrice, bulkFrom: bulkFrom, bulkMin: bulkMin,
+    inStock: inStock, isWaitlist: isWaitlist, maxQty: maxQty, tierFor: tierFor, unitPrice: unitPrice, memberUnitPrice: memberUnitPrice, bulkFrom: bulkFrom, bulkMin: bulkMin,
     isBusiness: isBusiness, storeMode: function () { return state.config.store_mode; }, Auth: Auth, Cart: Cart, Orders: Orders, money: money, esc: esc, round2: round2, validEmail: validEmail,
     stockHTML: stockHTML, priceCompareHTML: priceCompareHTML, tiersTableHTML: tiersTableHTML, lineHTML: lineHTML, bindLineControls: bindLineControls,
     memberPromptHTML: memberPromptHTML, summaryHTML: summaryHTML, toast: toast, openDrawer: openDrawer, closeDrawer: closeDrawer,

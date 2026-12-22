@@ -39,7 +39,7 @@
         '</form>' +
         '<p style="margin-top:8px">New to Saluenta? <a href="account.html?mode=create' + (next ? '&next=' + encodeURIComponent(next) : '') + '" id="go-create" style="text-decoration:underline">Create a free account</a></p>' +
         '<p style="margin-top:6px"><a href="' + (next || 'shop.html') + '" style="text-decoration:underline">Continue as guest</a></p>' +
-        '<p class="demo-note">Preview: accounts are saved in this browser only until secure account sign-in opens.</p>' +
+        '<p class="demo-note">Your account is saved in this browser for now. Secure account sign-in across devices is coming soon.</p>' +
       '</div>';
     }
     function bindSignin() {
@@ -77,7 +77,7 @@
         '<ul class="demo-note" style="display:grid;gap:3px;margin-top:8px"><li>Free to join. No membership fee.</li><li>We use your email for your account and orders. We never sell your information.</li><li>Secure checkout with Stripe.</li><li>By creating an account, you agree to our <a href="policies.html#terms" style="text-decoration:underline">Terms</a> and <a href="policies.html#privacy" style="text-decoration:underline">Privacy Policy</a>.</li></ul>' +
         '<p style="margin-top:12px">Already have an account? <a href="account.html' + (next ? '?next=' + encodeURIComponent(next) : '') + '" style="text-decoration:underline">Sign in</a></p>' +
         '<p style="margin-top:6px">Prefer not to create an account? <a href="' + (next || 'shop.html') + '" style="text-decoration:underline">Continue as guest</a></p>' +
-        '<p class="demo-note">Preview: accounts are saved in this browser only until secure account sign-in opens.</p>' +
+        '<p class="demo-note">Your account is saved in this browser for now. Secure account sign-in across devices is coming soon.</p>' +
       '</div>';
     }
     function bindSignup() {

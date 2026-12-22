@@ -1,6 +1,6 @@
 (function () {
   var S = window.Saluenta;
-  var DISCLAIMER = 'Saluenta sells genuine OTC travel cooling &amp; personal care accessories only—not prescription drugs, insulin, GLP-1 medications, or Rx-only devices, and is not an online pharmacy.';
+  var DISCLAIMER = 'Saluenta sells genuine OTC travel cooling &amp; personal care accessories only, not prescription drugs, insulin, GLP-1 medications, or Rx-only devices, and is not an online pharmacy.';
   var STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
   S.ready(function () {
     var root = document.getElementById('checkout-root');
@@ -145,7 +145,7 @@
           '<label><input type="radio" name="pay" value="card"' + (defaultMethod === 'card' ? ' checked' : '') + (stripeLive ? '' : ' disabled') + '> <strong>Pay by card</strong></label>' +
           '<div class="stripe-slot" id="stripe-payment-element" data-stripe-ready="' + (stripeLive ? 'true' : 'false') + '">' +
             '<strong>Secure card payment with Stripe</strong>' +
-            (stripeLive ? '<div id="payment-element"></div>' : S.esc(pay.stripe_note || 'Card payments open soon.') + ' Card, Apple Pay, and Google Pay will appear here.') +
+            (stripeLive ? '<div id="payment-element"></div>' : S.esc(pay.stripe_note || 'Card payments open soon.') + '') +
             (stripeLive ? '' : '<div class="stripe-fields" aria-hidden="true"><span></span><span></span></div>') +
           '</div>' +
         '</div>' +
@@ -219,13 +219,13 @@
         '<h3 style="margin-top:20px;font-weight:600">What happens next</h3>' +
         '<ul class="next-steps">' +
           (o.payment_method === 'invoice_request' ? '<li>Our billing team reviews your request and emails an invoice' + (biz ? ' from <a href="mailto:billing@saluenta.com" style="text-decoration:underline">billing@saluenta.com</a>' : '') + ' to ' + S.esc(o.customer.email) + '.</li>' : '<li>Your payment is confirmed.</li>') +
-          '<li>Once payment is verified, your order is sent to fulfillment and ships from the U.S. in 1&ndash;2 business days.</li>' +
+          '<li>Once payment is verified, your order is sent to fulfillment and ships from the U.S. in 1-2 business days.</li>' +
           '<li>We email your carrier and tracking number when it ships. You can also check progress on the tracking page.</li>' +
         '</ul>' +
         '<div class="co-actions"><a class="btn btn-ink" href="track.html?order=' + encodeURIComponent(o.id) + '&email=' + encodeURIComponent(o.customer.email) + '">Track This Order</a>' +
           '<a class="btn btn-outline" id="email-request" href="mailto:' + (biz ? 'billing@saluenta.com' : 'sales@saluenta.com') + '?subject=' + encodeURIComponent('Order Request ' + o.id) + '&body=' + encodeURIComponent(mailBody) + '">Email This Request to Our Team</a>' +
           '<a class="btn btn-outline" href="shop.html">Keep Shopping</a></div>' +
-        '<p class="ship-note">Questions? Email <a href="mailto:support@saluenta.com" style="text-decoration:underline">support@saluenta.com</a>. Preview note: this request is saved in this browser for testing. Online sending to our team opens with the Phase 2 backend.</p>' +
+        '<p class="ship-note">Questions? Email <a href="mailto:support@saluenta.com" style="text-decoration:underline">support@saluenta.com</a>. To send this request to our team now, use the email button above.</p>' +
       '</div>';
       window.scrollTo(0, 0);
     }

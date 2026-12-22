@@ -1,5 +1,5 @@
 {
-  "store_mode": "preview",
+  "store_mode": "waitlist",
   "config": {
     "currency": "USD",
     "prelaunch_pricing": true,
@@ -14,7 +14,7 @@
     "payments": {
       "stripe_enabled": false,
       "stripe_publishable_key": "",
-      "stripe_note": "Card payments open as soon as our business bank account is active.",
+      "stripe_note": "Online card checkout is opening soon. Major cards, Apple Pay, and Google Pay will be available here once live.",
       "po_invoice_enabled": true,
       "po_invoice_inbox": "billing@saluenta.com"
     },
@@ -70,8 +70,8 @@
         "assets/frio-lifestyle.jpg",
         "assets/frio-detail.jpg"
       ],
-      "stock_qty": 36,
-      "max_order_qty": 36,
+      "stock_qty": 0,
+      "max_order_qty": 0,
       "guest_price": 33.95,
       "pricing_tiers": [
         {
@@ -96,8 +96,11 @@
           "unit_price": 20.27
         }
       ],
-      "shipping_note": "Ships from the U.S. in 1–2 business days. Free shipping on orders over $75.",
-      "member_price": 28.95
+      "shipping_note": "Ships from the U.S. in 1-2 business days. Free shipping on orders over $75.",
+      "member_price": 28.95,
+      "aliases": [
+        "frio-individual-cooling-wallet-blue"
+      ]
     },
     {
       "slug": "skingrip-libre-3-patches-20",
@@ -137,8 +140,8 @@
       "gallery": [
         "assets/skingrip-libre3.svg"
       ],
-      "stock_qty": 60,
-      "max_order_qty": 60,
+      "stock_qty": 0,
+      "max_order_qty": 0,
       "guest_price": 29.99,
       "pricing_tiers": [
         {
@@ -163,7 +166,7 @@
           "unit_price": 17.49
         }
       ],
-      "shipping_note": "Ships from the U.S. in 1–2 business days. Free shipping on orders over $75.",
+      "shipping_note": "Ships from the U.S. in 1-2 business days. Free shipping on orders over $75.",
       "member_price": 24.99
     },
     {
@@ -204,8 +207,8 @@
       "gallery": [
         "assets/skingrip-g7.svg"
       ],
-      "stock_qty": 48,
-      "max_order_qty": 48,
+      "stock_qty": 0,
+      "max_order_qty": 0,
       "guest_price": 30.99,
       "pricing_tiers": [
         {
@@ -230,7 +233,7 @@
           "unit_price": 18.19
         }
       ],
-      "shipping_note": "Ships from the U.S. in 1–2 business days. Free shipping on orders over $75.",
+      "shipping_note": "Ships from the U.S. in 1-2 business days. Free shipping on orders over $75.",
       "member_price": 25.99
     },
     {
