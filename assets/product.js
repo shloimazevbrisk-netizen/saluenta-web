@@ -58,7 +58,7 @@
           (p.specs || []).map(function (s) { return '<tr><th scope="row">' + S.esc(s.label) + '</th><td>' + S.esc(s.value) + '</td></tr>'; }).join('') +
         '</tbody></table></section>' +
         '<section class="pdp-section"><h2>Pricing by quantity</h2>' + S.tiersTableHTML(p) +
-          '<p class="ship-note">Member prices apply when you are signed in to a free Saluenta account. Wholesale tiers are for pharmacy and business accounts.</p></section>';
+          '<p class="ship-note">Member prices (10% off) apply when you are signed in to a free Saluenta Member account. Creating a member account also subscribes you to Saluenta email updates and restock alerts, and you can unsubscribe anytime. Wholesale tiers are for pharmacy and business accounts.</p></section>';
 
       root.querySelectorAll('.thumb').forEach(function (t) {
         t.addEventListener('click', function () {

@@ -337,7 +337,7 @@
       if (Auth.isMember()) { an.className = 'announce announce-member'; an.innerHTML = '<div class="wrap">Member pricing is on for your account.</div>'; }
       else {
         an.className = 'announce';
-        an.innerHTML = '<div class="wrap"><span class="ann-desk">Members pay less than guests. Create a free Saluenta account to unlock member pricing.</span><span class="ann-mob">Members pay less.</span> <a href="account.html?mode=create"><span class="ann-desk">Create account</span><span class="ann-mob">Create free account</span></a></div>';
+        an.innerHTML = '<div class="wrap"><span class="ann-desk">Members get 10% off. Create a free Saluenta Member account to unlock 10% off member pricing, plus email updates and restock alerts. Unsubscribe anytime.</span><span class="ann-mob">Members get 10% off.</span> <a href="account.html?mode=create"><span class="ann-desk">Create account</span><span class="ann-mob">Create free account</span></a></div>';
       }
     }
     var d = document.getElementById('cart-drawer');
@@ -398,7 +398,7 @@
     var here = location.pathname.split('/').pop() || 'shop.html';
     var next = encodeURIComponent(here + (here === 'checkout.html' ? '' : location.search));
     return '<div class="member-prompt"><strong>Save ' + money(t.member_savings) + ' on this order with a free Saluenta account.</strong>' +
-      '<span class="mp-body">Sign up in about 15 seconds. Your member price is applied to this cart right away.</span>' +
+      '<span class="mp-body">Sign up in about 15 seconds to get 10% off member pricing, applied to this cart right away. You also get Saluenta email updates and restock alerts, and you can unsubscribe anytime.</span>' +
       '<span class="mp-actions"><a class="btn btn-ink btn-sm" href="account.html?mode=create&next=' + next + '">Create free account &amp; save ' + money(t.member_savings) + '</a> <a class="mp-link" href="account.html?next=' + next + '">Sign in</a></span>' +
       (opts.guestLink ? '<span class="mp-guest">Continue as guest</span>' : '') + '</div>';
   }
@@ -490,7 +490,7 @@
         '<div class="pc-col' + (!member ? ' pc-active' : '') + '"><span class="pc-label">Guest price</span><span class="pc-price">' + money(gw) + '</span><span class="pc-sub">per unit</span></div>' +
         '<div class="pc-col pc-member' + (member ? ' pc-active' : '') + '"><span class="pc-label">Member price</span><span class="pc-price">' + money(mw) + '</span><span class="pc-sub">per unit</span></div>' +
         '</div>' +
-        '<p class="pc-note"><span class="stock stock-out">Out of Stock / Waitlist.</span> ' + (!member && dw > 0.004 ? 'Save ' + money(dw) + ' with a free Saluenta account. <a href="account.html?mode=create&next=' + next + '">Create a free account</a>. ' : '') + 'For wholesale pricing, email <a href="mailto:sales@saluenta.com?subject=Wholesale%20Pricing">sales@saluenta.com</a>.</p>';
+        '<p class="pc-note"><span class="stock stock-out">Out of Stock / Waitlist.</span> ' + (!member && dw > 0.004 ? 'Save ' + money(dw) + ' (10% off) with a free Saluenta Member account. <a href="account.html?mode=create&next=' + next + '">Create a free account</a>. You also get Saluenta email updates and restock alerts, and you can unsubscribe anytime. ' : '') + 'For wholesale pricing, email <a href="mailto:sales@saluenta.com?subject=Wholesale%20Pricing">sales@saluenta.com</a>.</p>';
     }
     if (!inStock(p)) {
       return '<div class="price-compare price-oos"><div class="pc-col"><span class="pc-label">Availability</span><span class="pc-price pc-oos">' + (isWaitlist() ? 'Out of Stock / Waitlist' : 'Out of Stock') + '</span></div></div>' +
@@ -504,7 +504,7 @@
         '<div class="pc-col pc-active"><span class="pc-label">Guest price' + preview + '</span><span class="pc-price">' + money(g) + '</span><span class="pc-sub">per unit</span></div>' +
         '<div class="pc-col pc-member"><span class="pc-label">Member price</span><span class="pc-price">' + money(m) + '</span><span class="pc-sub">per unit</span></div>' +
       '</div>' +
-      (diff > 0.004 ? '<p class="pc-note pc-callout">Save ' + money(diff) + (qty > 1 ? ' on ' + qty + ' units' : ' on this item') + ' with a free Saluenta account. <a href="account.html?mode=create&next=' + next + '">Create a free account</a> or <a href="account.html?next=' + next + '">sign in</a></p>' : '');
+      (diff > 0.004 ? '<p class="pc-note pc-callout">Save ' + money(diff) + (qty > 1 ? ' on ' + qty + ' units' : ' on this item') + ' with a free Saluenta Member account. <a href="account.html?mode=create&next=' + next + '">Create a free account</a> or <a href="account.html?next=' + next + '">sign in</a>. You also get Saluenta email updates and restock alerts, and you can unsubscribe anytime.</p>' : '');
     }
     var t = effectiveTier(p, qty, true);
     var mp = t.unit_price;

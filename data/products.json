@@ -23,7 +23,7 @@
       "phase2_endpoint": "/api/auth"
     },
     "preview_mode": true,
-    "member_discount_model": "member = standard retail; guest = member + $5.00"
+    "member_discount_model": "guest = standard retail; member = 10% off behind login"
   },
   "products": [
     {
@@ -72,14 +72,14 @@
       ],
       "stock_qty": 0,
       "max_order_qty": 0,
-      "guest_price": 33.95,
+      "guest_price": 28.95,
       "pricing_tiers": [
         {
           "id": "retail",
           "label": "Retail",
           "min_qty": 1,
           "max_qty": 9,
-          "unit_price": 28.95
+          "unit_price": 26.06
         },
         {
           "id": "wholesale-1",
@@ -97,203 +97,10 @@
         }
       ],
       "shipping_note": "Ships from the U.S. in 1-2 business days. Free shipping on orders over $75.",
-      "member_price": 28.95,
+      "member_price": 26.06,
       "aliases": [
         "frio-individual-cooling-wallet-blue"
       ]
-    },
-    {
-      "slug": "skingrip-libre-3-patches-20",
-      "sku": "SAL-SG-L3-20",
-      "name": "Skin Grip Libre 3 CGM Patches, 20-Pack",
-      "category": "CGM Patches",
-      "short_description": "A pack of 20 sticky patches that keep a Libre 3 glucose monitor in place.",
-      "full_bio": "Skin Grip patches go over your FreeStyle Libre 3 sensor and help hold it in place through showers, workouts, sleep, and travel. Each pack has 20 patches, so one pack lasts for many sensor changes. They are thin, flexible, and made to move with your skin. A good fit for anyone who wears a Libre 3 and wants extra hold without bulk.",
-      "specs": [
-        {
-          "label": "Brand",
-          "value": "Skin Grip"
-        },
-        {
-          "label": "Fits",
-          "value": "FreeStyle Libre 3"
-        },
-        {
-          "label": "Count",
-          "value": "20 patches per pack"
-        },
-        {
-          "label": "Water resistance",
-          "value": "Made for showers, swimming, and sweat"
-        },
-        {
-          "label": "Latex",
-          "value": "Latex-free"
-        },
-        {
-          "label": "Packaging",
-          "value": "Original, factory-sealed retail pack"
-        }
-      ],
-      "image": "assets/skingrip-libre3.jpg",
-      "image_alt": "Skin Grip Libre 3 CGM Patches, 20-pack, black pouch with tan patches on a warm stone surface",
-      "gallery": [
-        "assets/skingrip-libre3.jpg"
-      ],
-      "stock_qty": 0,
-      "max_order_qty": 0,
-      "guest_price": 29.99,
-      "pricing_tiers": [
-        {
-          "id": "retail",
-          "label": "Retail",
-          "min_qty": 1,
-          "max_qty": 9,
-          "unit_price": 24.99
-        },
-        {
-          "id": "wholesale-1",
-          "label": "Wholesale Tier 1",
-          "min_qty": 10,
-          "max_qty": 24,
-          "unit_price": 18.74
-        },
-        {
-          "id": "wholesale-2",
-          "label": "Wholesale Tier 2",
-          "min_qty": 25,
-          "max_qty": null,
-          "unit_price": 17.49
-        }
-      ],
-      "shipping_note": "Ships from the U.S. in 1-2 business days. Free shipping on orders over $75.",
-      "member_price": 24.99
-    },
-    {
-      "slug": "skingrip-dexcom-g7-stelo-patches-20",
-      "sku": "SAL-SG-G7-20",
-      "name": "Skin Grip Dexcom G7 / Stelo CGM Patches, 20-Pack",
-      "category": "CGM Patches",
-      "short_description": "A pack of 20 sticky patches that keep Dexcom G7 or Stelo glucose monitors in place.",
-      "full_bio": "Skin Grip patches fit both Dexcom G7 and Stelo sensors and help keep them secure through showers, workouts, sleep, and travel. Each pack has 20 patches. They are thin and flexible, so they sit flat on the skin and move with you. A handy everyday supply for people who wear a Dexcom G7 or the over-the-counter Stelo sensor.",
-      "specs": [
-        {
-          "label": "Brand",
-          "value": "Skin Grip"
-        },
-        {
-          "label": "Fits",
-          "value": "Dexcom G7 and Stelo"
-        },
-        {
-          "label": "Count",
-          "value": "20 patches per pack"
-        },
-        {
-          "label": "Water resistance",
-          "value": "Made for showers, swimming, and sweat"
-        },
-        {
-          "label": "Latex",
-          "value": "Latex-free"
-        },
-        {
-          "label": "Packaging",
-          "value": "Original, factory-sealed retail pack"
-        }
-      ],
-      "image": "assets/skingrip-g7.jpg",
-      "image_alt": "Skin Grip Dexcom G7 and Stelo CGM Patches, 20-pack, black pouch with tan patches on a warm stone surface",
-      "gallery": [
-        "assets/skingrip-g7.jpg"
-      ],
-      "stock_qty": 0,
-      "max_order_qty": 0,
-      "guest_price": 30.99,
-      "pricing_tiers": [
-        {
-          "id": "retail",
-          "label": "Retail",
-          "min_qty": 1,
-          "max_qty": 9,
-          "unit_price": 25.99
-        },
-        {
-          "id": "wholesale-1",
-          "label": "Wholesale Tier 1",
-          "min_qty": 10,
-          "max_qty": 24,
-          "unit_price": 19.49
-        },
-        {
-          "id": "wholesale-2",
-          "label": "Wholesale Tier 2",
-          "min_qty": 25,
-          "max_qty": null,
-          "unit_price": 18.19
-        }
-      ],
-      "shipping_note": "Ships from the U.S. in 1-2 business days. Free shipping on orders over $75.",
-      "member_price": 25.99
-    },
-    {
-      "slug": "bionix-shotblocker-5",
-      "sku": "SAL-BNX-SB-5",
-      "name": "Bionix ShotBlocker Injection Aid, 5-Count",
-      "category": "Injection Aids",
-      "short_description": "A small plastic aid pressed on the skin to help make shots feel easier. Pack of 5.",
-      "full_bio": "The Bionix ShotBlocker is a small, reusable plastic disc with blunt contact points. You press it on the skin next to the shot site, and the feeling of the points helps distract from the needle. It is drug-free, needs no batteries, and can be washed and used again. Each pack has 5, and every pack ships in its original, factory-sealed packaging.",
-      "specs": [
-        {
-          "label": "Brand",
-          "value": "Bionix"
-        },
-        {
-          "label": "Count",
-          "value": "5 per pack"
-        },
-        {
-          "label": "Use",
-          "value": "Drug-free, reusable"
-        },
-        {
-          "label": "Packaging",
-          "value": "Original, factory-sealed retail pack"
-        }
-      ],
-      "image": "assets/shotblocker.jpg",
-      "image_alt": "Bionix ShotBlocker Injection Aid, 5-count, five yellow devices beside the retail box on a warm stone surface",
-      "gallery": [
-        "assets/shotblocker.jpg"
-      ],
-      "stock_qty": 0,
-      "max_order_qty": 0,
-      "guest_price": 31.2,
-      "pricing_tiers": [
-        {
-          "id": "retail",
-          "label": "Retail",
-          "min_qty": 1,
-          "max_qty": 9,
-          "unit_price": 26.2
-        },
-        {
-          "id": "wholesale-1",
-          "label": "Wholesale Tier 1",
-          "min_qty": 10,
-          "max_qty": 24,
-          "unit_price": 19.65
-        },
-        {
-          "id": "wholesale-2",
-          "label": "Wholesale Tier 2",
-          "min_qty": 25,
-          "max_qty": null,
-          "unit_price": 18.34
-        }
-      ],
-      "shipping_note": "Out of stock right now. Email sales@saluenta.com to ask about the next restock.",
-      "member_price": 26.2
     }
   ]
 }

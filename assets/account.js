@@ -13,12 +13,13 @@
       if (a) return renderDashboard(a);
       root.innerHTML =
         '<h1>' + (mode === 'create' ? 'Create your free Saluenta account' : 'Sign in to Saluenta') + '</h1>' +
-        '<p class="page-sub">' + (mode === 'create' ? 'Pay member prices instead of guest prices, and keep your orders and shipping details in one place.' : 'Sign in to see your member prices and orders.') + '</p>' +
+        '<p class="page-sub">' + (mode === 'create' ? 'Get 10% off member pricing instead of guest prices, and keep your orders and shipping details in one place. Creating a free Saluenta Member account also subscribes you to Saluenta email updates and restock alerts. You can unsubscribe anytime.' : 'Sign in to see your member prices and orders.') + '</p>' +
         '<div class="acct-grid">' +
           (mode === 'create' ? signupHTML() : signinHTML()) +
           '<aside class="acct-card"><span class="pcard-cat">Saluenta accounts</span><h2>A free account. Lower prices every time you order.</h2>' +
             '<ul class="perks">' +
-              '<li><strong>Member prices on every order.</strong> Signed-in members pay less than guests on the same products. Your member price shows on every product page and in your cart.</li>' +
+              '<li><strong>10% off member pricing on every order.</strong> Signed-in members pay 10% less than guests on the same products. Your member price shows on every product page and in your cart.</li>' +
+              '<li><strong>Email updates and restock alerts.</strong> Members hear about new supplies, restocks, and offers by email. You can unsubscribe anytime.</li>' +
               '<li><strong>Faster reorders.</strong> Your order history and saved shipping details are kept in your account, so restocking takes a few clicks.</li>' +
               '<li><strong>Wholesale pricing for pharmacies and clinics.</strong> Business accounts can see tiered volume pricing and order in larger quantities.</li>' +
               '<li><strong>A real person to help.</strong> Questions about an order go to our support team, and pharmacies and clinics can reach our sales team directly at <a href="mailto:sales@saluenta.com" style="text-decoration:underline">sales@saluenta.com</a>.</li>' +
@@ -69,7 +70,7 @@
           '<div class="field" id="role-field"' + (biz ? '' : ' hidden') + '><label for="su-role">Your role <span class="muted">(optional)</span></label><input id="su-role" type="text" autocomplete="organization-title"></div>' +
           '<div class="field"><label for="su-email"><span id="lbl-email">' + (biz ? 'Business email address' : 'Email address') + '</span></label><input id="su-email" type="email" autocomplete="email" inputmode="email"></div>' +
           '<div class="field"><label for="su-pass">Password</label><input id="su-pass" type="password" autocomplete="new-password"><span class="demo-note">At least 8 characters.</span></div>' +
-          '<div class="field" id="opt-personal"' + (biz ? ' hidden' : '') + '><label><input type="checkbox" id="su-news"> Send me updates on new supplies, restocks, and offers.</label></div>' +
+          '<p class="demo-note" id="member-email-note">Creating a free Saluenta Member account subscribes you to Saluenta email updates and restock alerts, and unlocks 10% off member pricing. You can unsubscribe anytime by replying to any email from us.</p>' +
           '<div class="field" id="opt-biz"' + (biz ? '' : ' hidden') + '><label><input type="checkbox" id="su-resale"> I have a resale or tax-exempt certificate I can share.</label><span class="demo-note">Business accounts are reviewed by our sales team before wholesale pricing is turned on. Member pricing applies right away.</span></div>' +
           '<button class="btn btn-ink btn-block" type="submit" id="su-btn">' + (biz ? 'Create business account' : 'Create free account') + '</button>' +
           '<p class="form-msg" id="su-msg" role="status" aria-live="polite"></p>' +
@@ -106,7 +107,7 @@
           email: document.getElementById('su-email').value, password: document.getElementById('su-pass').value,
           name: (first + ' ' + last).trim(), account_type: biz ? 'business' : 'personal',
           business_name: biz ? document.getElementById('su-biz').value : '', business_type: biz ? document.getElementById('su-biztype').value : '',
-          role: biz ? document.getElementById('su-role').value : '', marketing_opt_in: !biz && document.getElementById('su-news').checked,
+          role: biz ? document.getElementById('su-role').value : '', marketing_opt_in: true,
           resale_cert: biz && document.getElementById('su-resale').checked
         }).then(function () {
           try { sessionStorage.setItem('saluenta_welcome', '1'); } catch (x) {}
