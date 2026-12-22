@@ -31,7 +31,7 @@
             '<span class="pcard-cat">' + S.esc(p.category) + '</span>' +
             '<h1>' + S.esc(p.name) + '</h1>' +
             '<p class="pdp-short">' + S.esc(p.short_description) + '</p>' +
-            '<div class="pdp-meta"><span>SKU: ' + S.esc(p.sku) + '</span>' + S.stockHTML(p) + '</div>' +
+            '<div class="pdp-meta"><span>SKU: ' + S.esc(String(p.sku || '').replace(/-/g, ' ')) + '</span>' + S.stockHTML(p) + '</div>' +
             '<div class="pdp-buy">' +
               '<div id="price-box" class="price-compare-lg">' + S.priceCompareHTML(p, qty) + '</div>' +
               (ok ?

@@ -1,6 +1,6 @@
 (function () {
   var S = window.Saluenta;
-  var DISCLAIMER = 'Saluenta sells genuine OTC travel cooling &amp; personal care accessories only, not prescription drugs, insulin, GLP-1 medications, or Rx-only devices, and is not an online pharmacy.';
+  var DISCLAIMER = 'Saluenta sells genuine OTC travel cooling &amp; personal care accessories only, not prescription drugs, insulin, GLP 1 medications, or Rx only devices, and is not an online pharmacy.';
   var STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
   S.ready(function () {
     var root = document.getElementById('checkout-root');
@@ -80,7 +80,7 @@
         '<form id="info-form" novalidate>' +
         '<div class="field"><span class="lbl">I am ordering as</span><div class="toggle" role="radiogroup" aria-label="Buyer type">' +
           '<label><span><input type="radio" name="buyer_type" value="retail"' + (info.buyer_type !== 'business' ? ' checked' : '') + '> <strong>Retail customer</strong></span><small>Buying for yourself, your family, or someone you care for.</small></label>' +
-          '<label><span><input type="radio" name="buyer_type" value="business"' + (info.buyer_type === 'business' ? ' checked' : '') + '> <strong>Pharmacy, clinic or business</strong></span><small>Ordering for a pharmacy, clinic, med-spa, or care facility.</small></label>' +
+          '<label><span><input type="radio" name="buyer_type" value="business"' + (info.buyer_type === 'business' ? ' checked' : '') + '> <strong>Pharmacy, clinic or business</strong></span><small>Ordering for a pharmacy, clinic, med spa, or care facility.</small></label>' +
         '</div></div>' +
         field('f-name', 'Full name', 'text', info.name, 'autocomplete="name" required') +
         '<div id="biz-fields"' + (info.buyer_type === 'business' ? '' : ' hidden') + '>' +
@@ -112,7 +112,7 @@
         if (!info.address1) errs['f-addr1'] = 'Please enter your street address.';
         if (!info.city) errs['f-city'] = 'Please enter your city.';
         if (!info.state) errs['f-state'] = 'Please choose your state.';
-        if (!/^\d{5}(-\d{4})?$/.test(info.zip)) errs['f-zip'] = 'Please enter a 5-digit ZIP code.';
+        if (!/^\d{5}(-\d{4})?$/.test(info.zip)) errs['f-zip'] = 'Please enter a 5 digit ZIP code.';
         root.querySelectorAll('.err-text').forEach(function (s) { s.textContent = ''; });
         root.querySelectorAll('input,select').forEach(function (i) { i.classList.remove('invalid'); });
         var keys = Object.keys(errs);
@@ -211,7 +211,7 @@
       var mailBody = 'Order request ' + o.id + '\n' + o.items.map(function (i) { return i.qty + ' x ' + i.name + ' (' + i.sku + ')'; }).join('\n') + '\nTotal: ' + S.money(o.total);
       root.innerHTML = '<div class="confirm" style="margin-top:26px" id="confirmation">' +
         '<h2 style="font-size:1.8rem">' + (o.payment_method === 'invoice_request' ? 'Thank you. We received your ' + (biz ? 'invoice' : 'order') + ' request.' : 'Thank you for your order.') + '</h2>' +
-        '<p style="margin-top:10px">Your order number is</p><p class="order-id" id="order-id">' + S.esc(o.id) + '</p>' +
+        '<p style="margin-top:10px">Your order number is</p><p class="order-id" id="order-id">' + S.esc(String(o.id).replace(/-/g, ' ')) + '</p>' +
         (o.member && o.member_savings > 0.004 ? '<p class="notice">You saved ' + S.money(o.member_savings) + ' with member pricing.</p>' : '') +
         '<div class="mini-lines" style="margin-top:14px">' + o.items.map(function (i) { return '<div class="mini-line"><span>' + i.qty + ' &times; ' + S.esc(i.name) + ' <span class="muted">(' + S.esc(i.price_label) + ')</span></span><span>' + S.money(i.line_total) + '</span></div>'; }).join('') +
           '<div class="mini-line"><span>Shipping</span><span>' + (o.shipping ? S.money(o.shipping) : 'Free') + '</span></div>' +
@@ -219,7 +219,7 @@
         '<h3 style="margin-top:20px;font-weight:600">What happens next</h3>' +
         '<ul class="next-steps">' +
           (o.payment_method === 'invoice_request' ? '<li>Our billing team reviews your request and emails an invoice' + (biz ? ' from <a href="mailto:billing@saluenta.com" style="text-decoration:underline">billing@saluenta.com</a>' : '') + ' to ' + S.esc(o.customer.email) + '.</li>' : '<li>Your payment is confirmed.</li>') +
-          '<li>Once payment is verified, your order is sent to fulfillment and ships from the U.S. in 1-2 business days.</li>' +
+          '<li>Once payment is verified, your order is sent to fulfillment and ships from the U.S. in 1 to 2 business days.</li>' +
           '<li>We email your carrier and tracking number when it ships. You can also check progress on the tracking page.</li>' +
         '</ul>' +
         '<div class="co-actions"><a class="btn btn-ink" href="track.html?order=' + encodeURIComponent(o.id) + '&email=' + encodeURIComponent(o.customer.email) + '">Track This Order</a>' +

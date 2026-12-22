@@ -3,7 +3,7 @@
   "config": {
     "currency": "USD",
     "prelaunch_pricing": true,
-    "prelaunch_note": "Pre-launch catalog pricing. Final prices are confirmed before card checkout opens.",
+    "prelaunch_note": "Pre launch catalog pricing. Final prices are confirmed before card checkout opens.",
     "member_discount_pct": 10,
     "wholesale_tiers_require_member": true,
     "shipping": {
@@ -31,8 +31,8 @@
       "sku": "SAL-FRIO-IND-BLU",
       "name": "FRIO Individual Cooling Wallet, Blue",
       "category": "Insulin Cooling",
-      "short_description": "Keeps insulin and GLP-1 pens cool while you travel. No ice or fridge needed.",
-      "full_bio": "The FRIO Individual Cooling Wallet keeps one insulin or GLP-1 pen cool for up to 45 hours, even in hot weather. Just soak the inner cooling pouch in cold water for a few minutes, slide it into the wallet, and put your pen inside. Water evaporates slowly through the fabric, which keeps the pen cool without ice packs, batteries, or a fridge. It is light, easy to pack, and can be used again and again. A simple everyday choice for people who use insulin or GLP-1 pens and travel, commute, or spend time outdoors.",
+      "short_description": "Keeps insulin and GLP 1 pens cool while you travel. No ice or fridge needed.",
+      "full_bio": "The FRIO Individual Cooling Wallet keeps one insulin or GLP 1 pen cool for up to 45 hours, even in hot weather. Just soak the inner cooling pouch in cold water for a few minutes, slide it into the wallet, and put your pen inside. Water evaporates slowly through the fabric, which keeps the pen cool without ice packs, batteries, or a fridge. It is light, easy to pack, and can be used again and again. A simple everyday choice for people who use insulin or GLP 1 pens and travel, commute, or spend time outdoors.",
       "specs": [
         {
           "label": "Brand",
@@ -44,7 +44,7 @@
         },
         {
           "label": "Holds",
-          "value": "1 insulin or GLP-1 pen"
+          "value": "1 insulin or GLP 1 pen"
         },
         {
           "label": "Cooling time",
@@ -60,7 +60,7 @@
         },
         {
           "label": "Packaging",
-          "value": "Original, factory-sealed retail box"
+          "value": "Original, factory sealed retail box"
         }
       ],
       "image": "assets/frio-hero.jpg",
@@ -96,7 +96,7 @@
           "unit_price": 20.27
         }
       ],
-      "shipping_note": "Ships from the U.S. in 1-2 business days. Free shipping on orders over $75.",
+      "shipping_note": "Ships from the U.S. in 1 to 2 business days. Free shipping on orders over $75.",
       "member_price": 26.06,
       "aliases": [
         "frio-individual-cooling-wallet-blue"

@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var DISCLAIMER = 'Saluenta sells genuine OTC travel cooling &amp; personal care accessories only, not prescription drugs, insulin, GLP-1 medications, or Rx-only devices, and is not an online pharmacy.';
+  var DISCLAIMER = 'Saluenta sells genuine OTC travel cooling &amp; personal care accessories only, not prescription drugs, insulin, GLP 1 medications, or Rx only devices, and is not an online pharmacy.';
   var KEYS = { cart: 'saluenta_cart_v1', accounts: 'saluenta_accounts_v1', session: 'saluenta_session_v1', orders: 'saluenta_orders_v1', checkout: 'saluenta_checkout_v1' };
   var state = { catalog: null, products: [], config: null };
 
@@ -230,11 +230,16 @@
   }
 
   /* ---------- orders (Phase 1: saved in this browser; Phase 2: Worker + D1) ---------- */
+  function normId(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+
   var Orders = {
     all: function () { return lsGet(KEYS.orders, {}); },
     save: function (order) { var all = Orders.all(); all[order.id] = order; lsSet(KEYS.orders, all); },
     find: function (id, email) {
-      var o = Orders.all()[String(id || '').trim().toUpperCase()];
+      var all = Orders.all();
+      var want = normId(id);
+      var o = null;
+      Object.keys(all).forEach(function (k) { if (!o && normId(k) === want) o = all[k]; });
       if (!o) return null;
       if (email && o.customer && o.customer.email && o.customer.email.toLowerCase() !== String(email).trim().toLowerCase()) return null;
       return o;
@@ -247,7 +252,7 @@
       var arr = new Uint32Array(4);
       if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr); else for (var k = 0; k < 4; k++) arr[k] = Math.floor(Math.random() * 1e9);
       for (var i = 0; i < 4; i++) rnd += chars[arr[i] % chars.length];
-      return 'SAL-' + ymd + '-' + rnd;
+      return 'SAL ' + ymd + ' ' + rnd;
     }
   };
 
@@ -298,7 +303,7 @@
           '</nav>' +
         '</div>' +
         '<div class="wrap footer-disclaimer"><p>' + DISCLAIMER + '</p></div>' +
-        '<div class="wrap footer-legal"><span>&copy; 2026 Saluenta</span><span>All brand names belong to their owners. Products ship in original, factory-sealed packaging.</span></div>';
+        '<div class="wrap footer-legal"><span>&copy; 2026 Saluenta</span><span>All brand names belong to their owners. Products ship in original, factory sealed packaging.</span></div>';
     }
     if (!document.getElementById('cart-drawer')) {
       var wrap = document.createElement('div');
@@ -407,7 +412,7 @@
     return '<dl class="summary">' +
       '<div><dt>Subtotal (' + t.count + ' item' + (t.count === 1 ? '' : 's') + ')</dt><dd>' + money(t.subtotal) + '</dd></div>' +
       '<div><dt>Shipping estimate</dt><dd>' + (t.shipping === 0 ? 'Free' : money(t.shipping)) + '</dd></div>' +
-      (t.member && t.savings > 0.004 ? '<div class="summary-save"><dt>Member savings</dt><dd>&minus;' + money(t.savings) + '</dd></div>' : '') +
+      (t.member && t.savings > 0.004 ? '<div class="summary-save"><dt>Member savings</dt><dd>' + money(t.savings) + '</dd></div>' : '') +
       '<div class="summary-total"><dt>Estimated total</dt><dd>' + money(t.total) + '</dd></div>' +
     '</dl>';
   }
@@ -532,7 +537,7 @@
     var biz = isBusiness();
     var rows = '<tr><td>Guest (not signed in)</td><td>Any</td><td>' + money(p.guest_price) + '</td></tr>';
     (p.pricing_tiers || []).forEach(function (t) {
-      var range = t.max_qty == null ? t.min_qty + '+' : t.min_qty + '-' + t.max_qty;
+      var range = t.max_qty == null ? t.min_qty + '+' : t.min_qty + ' to ' + t.max_qty;
       var who = t.id === 'retail' ? 'Member price' : 'Business wholesale: ' + t.label;
       var price;
       if (t.id === 'retail') price = money(t.unit_price) + (member ? ' <span class="save-badge">Save ' + money(p.guest_price - t.unit_price) + '</span>' : '');
