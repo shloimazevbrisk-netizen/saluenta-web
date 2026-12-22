@@ -5,7 +5,7 @@
     var params = new URLSearchParams(location.search);
     var nextRaw = params.get('next') || '';
     var next = /^[a-z0-9_\-]+\.html(\?[\w\-=&%.]*)?$/i.test(nextRaw) ? nextRaw : '';
-    var mode = params.get('mode') === 'create' ? 'create' : 'signin';
+    var mode = (params.get('mode') === 'create' || location.hash === '#signup') ? 'create' : 'signin';
     var type = params.get('type') === 'business' ? 'business' : 'personal';
 
     function render() {
@@ -55,7 +55,7 @@
 
     function signupHTML() {
       var biz = type === 'business';
-      return '<div class="acct-card"><h2>Create Account</h2>' +
+      return '<div class="acct-card" id="signup"><h2>Create Account</h2>' +
         '<form id="signup-acct-form" novalidate>' +
           '<div class="field"><span class="lbl">I am shopping as&hellip;</span><div class="toggle" role="radiogroup" aria-label="Account type">' +
             '<label><span><input type="radio" name="acct_type" value="personal"' + (!biz ? ' checked' : '') + '> <strong>Personal / Retail Buyer</strong></span><small>For yourself, your family, or someone you care for.</small></label>' +
@@ -75,7 +75,7 @@
           '<button class="btn btn-ink btn-block" type="submit" id="su-btn">' + (biz ? 'Create business account' : 'Create free account') + '</button>' +
           '<p class="form-msg" id="su-msg" role="status" aria-live="polite"></p>' +
         '</form>' +
-        '<ul class="demo-note" style="display:grid;gap:3px;margin-top:8px"><li>Free to join. No membership fee.</li><li>We use your email for your account and orders. We never sell your information.</li><li>Secure checkout with Stripe.</li><li>By creating an account, you agree to our <a href="policies.html#terms" style="text-decoration:underline">Terms</a> and <a href="policies.html#privacy" style="text-decoration:underline">Privacy Policy</a>.</li></ul>' +
+        '<ul class="demo-note" style="display:grid;gap:3px;margin-top:8px"><li>Free to join. No membership fee.</li><li>We use your email for your account and orders. We never sell your information.</li><li>By creating an account, you agree to our <a href="policies.html#terms" style="text-decoration:underline">Terms</a> and <a href="policies.html#privacy" style="text-decoration:underline">Privacy Policy</a>.</li></ul>' +
         '<p style="margin-top:12px">Already have an account? <a href="account.html' + (next ? '?next=' + encodeURIComponent(next) : '') + '" style="text-decoration:underline">Sign in</a></p>' +
         '<p style="margin-top:6px">Prefer not to create an account? <a href="' + (next || 'shop.html') + '" style="text-decoration:underline">Continue as guest</a></p>' +
         '<p class="demo-note">Your account is saved in this browser for now. Secure account sign in across devices is coming soon.</p>' +
@@ -89,7 +89,6 @@
           document.getElementById('biz-only').hidden = !biz;
           document.getElementById('role-field').hidden = !biz;
           document.getElementById('opt-biz').hidden = !biz;
-          document.getElementById('opt-personal').hidden = biz;
           document.getElementById('lbl-first').textContent = biz ? 'Contact first name' : 'First name';
           document.getElementById('lbl-last').textContent = biz ? 'Contact last name' : 'Last name';
           document.getElementById('lbl-email').textContent = biz ? 'Business email address' : 'Email address';

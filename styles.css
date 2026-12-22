@@ -283,6 +283,9 @@ body.drawer-open{overflow:hidden}
 .co-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
 .co-actions .btn{min-height:52px;padding:12px 24px;font-size:1.05rem;font-weight:600}
 .field{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+[hidden],.field[hidden],#biz-only[hidden]{display:none!important}
+.waitlist-note{font-size:.86rem;color:var(--muted);margin:8px 0 0;line-height:1.45}
+.hero-price{margin-top:14px;font-size:1.02rem;font-weight:500;color:var(--espresso);max-width:520px}
 .field label,.field .lbl{font-weight:500;font-size:.95rem}
 .field input,.field select,.field textarea{min-height:48px;padding:11px 12px;font-size:1rem;border:1.5px solid var(--espresso);background:#fff;color:var(--espresso);border-radius:0;width:100%}
 .field input.invalid{border-color:#9B2F1F}

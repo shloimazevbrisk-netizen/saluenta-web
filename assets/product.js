@@ -43,7 +43,10 @@
                 '<div class="live-sub" id="live-sub"></div>' +
                 '<button type="button" class="btn btn-ink btn-block" id="pdp-add">Add to Cart</button>'
               :
-                '<button type="button" class="btn btn-ink btn-block" id="pdp-add" disabled aria-disabled="true">' + (S.isWaitlist() ? 'Out of Stock / Waitlist' : 'Out of Stock') + '</button>' +
+                (S.isWaitlist()
+                  ? '<a class="btn btn-ink btn-block" id="pdp-waitlist" href="' + S.waitlistSignupURL(p) + '">Join the Restock Waitlist</a>' +
+                    '<p class="waitlist-note">' + S.esc(S.waitlistNote) + '</p>'
+                  : '<button type="button" class="btn btn-ink btn-block" id="pdp-add" disabled aria-disabled="true">Out of Stock</button>') +
                 '<a class="btn btn-outline btn-block" href="mailto:sales@saluenta.com?subject=' + encodeURIComponent((S.isWaitlist() ? 'Wholesale Pricing: ' : 'Restock Question: ') + p.name) + '">' + (S.isWaitlist() ? 'Request Wholesale Pricing' : 'Ask About Restock') + '</a>'
               ) +
               '<p class="pdp-msg" id="pdp-msg" role="status" aria-live="polite"></p>' +

@@ -36,9 +36,10 @@
           '<div>' + S.stockHTML(p) + '</div>' +
           '<div class="pcard-actions">' +
             (ok ? '<button type="button" class="btn btn-ink btn-sm" data-add="' + S.esc(p.slug) + '">Add to Cart</button>'
-                : '<button type="button" class="btn btn-ink btn-sm" disabled aria-disabled="true">' + (S.isWaitlist() ? 'Out of Stock / Waitlist' : 'Out of Stock') + '</button>') +
+                : (S.isWaitlist() ? '<a class="btn btn-ink btn-sm" href="' + S.waitlistSignupURL(p) + '">Join the Restock Waitlist</a>' : '<button type="button" class="btn btn-ink btn-sm" disabled aria-disabled="true">Out of Stock</button>')) +
             '<a class="btn btn-outline btn-sm" href="' + url + '">Details</a>' +
           '</div>' +
+          (!ok && S.isWaitlist() ? '<p class="waitlist-note">' + S.esc(S.waitlistNote) + '</p>' : '') +
         '</div>' +
       '</article>';
     }

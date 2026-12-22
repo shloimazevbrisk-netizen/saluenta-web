@@ -82,6 +82,40 @@
   }
 
   /* ---------- member account (Phase 1 demo: localStorage only) ---------- */
+  /* Send new member signups to Saluenta (same FormSubmit endpoint as the home page updates form).
+     Non blocking: account creation never waits for, or fails because of, this request.
+     The password is never sent. */
+  var SIGNUP_ENDPOINT = 'https://formsubmit.co/ajax/sales@saluenta.com';
+  function notifySignup(a) {
+    try {
+      if (typeof fetch !== 'function' || !a) return;
+      var payload = {
+        email: a.email,
+        name: a.name,
+        account_type: a.account_type === 'business' ? 'Pharmacy, Clinic or Care Facility' : 'Personal / Retail Buyer',
+        source: 'saluenta.com member signup',
+        _subject: 'New Saluenta Member Account',
+        _captcha: 'false',
+        _template: 'table',
+        _honey: ''
+      };
+      if (a.account_type === 'business') {
+        payload.business_name = a.business_name || '';
+        payload.business_type = a.business_type || '';
+      }
+      fetch(SIGNUP_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  /* Waitlist CTA helpers */
+  function waitlistSignupURL(p) {
+    return 'account.html?mode=create&next=' + encodeURIComponent('product.html?slug=' + encodeURIComponent(p.slug));
+  }
+  var WAITLIST_NOTE = 'Free to join. Create a free member account and we will email you when this wallet is back, with 10% off member pricing when ordering opens.';
   var Auth = {
     current: function () {
       var s = lsGet(KEYS.session, null);
@@ -108,6 +142,7 @@
         lsSet(KEYS.accounts, accts);
         lsSet(KEYS.session, { email: email, since: new Date().toISOString() });
         emit('auth');
+        notifySignup(accts[email]);
         return accts[email];
       });
     },
@@ -342,7 +377,7 @@
       if (Auth.isMember()) { an.className = 'announce announce-member'; an.innerHTML = '<div class="wrap">Member pricing is on for your account.</div>'; }
       else {
         an.className = 'announce';
-        an.innerHTML = '<div class="wrap"><span class="ann-desk">Members get 10% off. Create a free Saluenta Member account to unlock 10% off member pricing, plus email updates and restock alerts. Unsubscribe anytime.</span><span class="ann-mob">Members get 10% off.</span> <a href="account.html?mode=create"><span class="ann-desk">Create account</span><span class="ann-mob">Create free account</span></a></div>';
+        an.innerHTML = '<div class="wrap"><span class="ann-desk">Members get 10% off. Create a free Saluenta Member account to unlock 10% off member pricing, plus email updates and restock alerts. Unsubscribe anytime.</span><span class="ann-mob">Members save $2.89 on FRIO.</span> <a href="account.html?mode=create"><span class="ann-desk">Create account</span><span class="ann-mob">Create free account</span></a></div>';
       }
     }
     var d = document.getElementById('cart-drawer');
@@ -476,7 +511,7 @@
 
   /* Stock status text */
   function stockHTML(p) {
-    if (!inStock(p)) return '<span class="stock stock-out">' + (isWaitlist() ? 'Out of Stock / Waitlist' : 'Out of Stock') + '</span>';
+    if (!inStock(p)) return '<span class="stock stock-out">' + (isWaitlist() ? 'Restock waitlist open' : 'Out of Stock') + '</span>';
     if (p.stock_qty <= 10) return '<span class="stock stock-low">In Stock, only ' + p.stock_qty + ' left</span>';
     return '<span class="stock stock-in">In Stock, ' + p.stock_qty + ' available</span>';
   }
@@ -495,10 +530,10 @@
         '<div class="pc-col' + (!member ? ' pc-active' : '') + '"><span class="pc-label">Guest price</span><span class="pc-price">' + money(gw) + '</span><span class="pc-sub">per unit</span></div>' +
         '<div class="pc-col pc-member' + (member ? ' pc-active' : '') + '"><span class="pc-label">Member price</span><span class="pc-price">' + money(mw) + '</span><span class="pc-sub">per unit</span></div>' +
         '</div>' +
-        '<p class="pc-note"><span class="stock stock-out">Out of Stock / Waitlist.</span> ' + (!member && dw > 0.004 ? 'Save ' + money(dw) + ' (10% off) with a free Saluenta Member account. <a href="account.html?mode=create&next=' + next + '">Create a free account</a>. You also get Saluenta email updates and restock alerts, and you can unsubscribe anytime. ' : '') + 'For wholesale pricing, email <a href="mailto:sales@saluenta.com?subject=Wholesale%20Pricing">sales@saluenta.com</a>.</p>';
+        '<p class="pc-note"><span class="stock stock-out">Restock waitlist open.</span> ' + (!member && dw > 0.004 ? 'Save ' + money(dw) + ' (10% off) with a free Saluenta Member account. <a href="account.html?mode=create&next=' + next + '">Create a free account</a>. You also get Saluenta email updates and restock alerts, and you can unsubscribe anytime. ' : '') + 'For wholesale pricing, email <a href="mailto:sales@saluenta.com?subject=Wholesale%20Pricing">sales@saluenta.com</a>.</p>';
     }
     if (!inStock(p)) {
-      return '<div class="price-compare price-oos"><div class="pc-col"><span class="pc-label">Availability</span><span class="pc-price pc-oos">' + (isWaitlist() ? 'Out of Stock / Waitlist' : 'Out of Stock') + '</span></div></div>' +
+      return '<div class="price-compare price-oos"><div class="pc-col"><span class="pc-label">Availability</span><span class="pc-price pc-oos">' + (isWaitlist() ? 'Restock waitlist open' : 'Out of Stock') + '</span></div></div>' +
         '<p class="pc-note">Out of stock right now. Email <a href="mailto:sales@saluenta.com?subject=Restock%20Question">sales@saluenta.com</a> to ask about the next restock.</p>';
     }
     var g = p.guest_price;
@@ -560,6 +595,7 @@
   window.Saluenta = {
     KEYS: KEYS, ready: ready, loadCatalog: loadCatalog, getProduct: getProduct, products: function () { return state.products; }, config: function () { return state.config; },
     inStock: inStock, isWaitlist: isWaitlist, maxQty: maxQty, tierFor: tierFor, unitPrice: unitPrice, memberUnitPrice: memberUnitPrice, bulkFrom: bulkFrom, bulkMin: bulkMin,
+    waitlistSignupURL: waitlistSignupURL, waitlistNote: WAITLIST_NOTE,
     isBusiness: isBusiness, storeMode: function () { return state.config.store_mode; }, Auth: Auth, Cart: Cart, Orders: Orders, money: money, esc: esc, round2: round2, validEmail: validEmail,
     stockHTML: stockHTML, priceCompareHTML: priceCompareHTML, tiersTableHTML: tiersTableHTML, lineHTML: lineHTML, bindLineControls: bindLineControls,
     memberPromptHTML: memberPromptHTML, summaryHTML: summaryHTML, toast: toast, openDrawer: openDrawer, closeDrawer: closeDrawer,
