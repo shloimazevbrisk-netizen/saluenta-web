@@ -111,6 +111,7 @@
           var ok = d && (d.success === true || d.success === 'true');
           if (ok) {
             form.reset();
+            if (form.dataset.product && form.product_name) form.product_name.value = form.dataset.product;
             show(msg, successText, 'ok');
           } else {
             show(msg, fallback, 'err');
@@ -154,24 +155,136 @@
   }
 
   function buyerPayload(form) {
+    var orderType = form.order_type.value;
     var org = form.organization_name.value.trim();
     var type = form.buyer_type.value;
     var cats = selectedCategories(form);
     var email = form.work_email.value.trim();
     var notes = form.notes.value.trim();
-    if (!org) return { error: 'Please enter an organization or buyer name.', focus: form.organization_name };
+    if (!orderType) return { error: 'Please select personal retail order or business wholesale order.', focus: form.order_type };
+    if (!org) return { error: 'Please enter a name or organization.', focus: form.organization_name };
     if (!type) return { error: 'Please select a buyer type.', focus: form.buyer_type };
     if (!cats.length) return { error: 'Please select at least one product category.', focus: form.querySelector('input[name="product_categories"]') };
-    if (!EMAIL_RE.test(email)) return { error: 'Please enter a valid work email.', focus: form.work_email };
+    if (!EMAIL_RE.test(email)) return { error: 'Please enter a valid email.', focus: form.work_email };
     return {
       data: {
-        form_type: 'Buyer Wholesale Inquiry',
+        form_type: 'Buyer Inquiry',
+        order_type: orderType,
         organization_name: org,
         buyer_type: type,
         product_categories: cats.join(', '),
         work_email: email,
         notes: notes,
-        _subject: 'New Saluenta Buyer Wholesale Inquiry',
+        _subject: 'New Saluenta Buyer Inquiry',
+        _captcha: 'false',
+        _template: 'table',
+        _honey: ''
+      }
+    };
+  }
+
+  function setupInquiryModal() {
+    var modal = $('inquiry-modal');
+    var backdrop = $('inquiry-backdrop');
+    var form = $('modal-form');
+    var closeBtn = $('inquiry-close');
+    var productInput = $('modal-product');
+    if (!modal || !backdrop || !form || !closeBtn || !productInput) return;
+
+    var lastFocus = null;
+    var lockedY = 0;
+
+    function focusables() {
+      return Array.prototype.filter.call(
+        modal.querySelectorAll('button, [href], input, select, textarea'),
+        function (el) { return !el.disabled && el.tabIndex !== -1 && el.type !== 'hidden'; }
+      );
+    }
+
+    function openModal(productName, trigger) {
+      lastFocus = trigger || document.activeElement;
+      lockedY = window.scrollY || window.pageYOffset || 0;
+      form.reset();
+      form.dataset.product = productName || '';
+      productInput.value = productName || '';
+      form.querySelector('.form-msg').textContent = '';
+      form.querySelector('.form-msg').className = 'form-msg';
+      modal.hidden = false;
+      backdrop.hidden = false;
+      document.documentElement.classList.add('modal-open');
+      document.body.classList.add('modal-open');
+      var first = form.querySelector('input[name="order_type"]') || closeBtn;
+      first.focus({ preventScroll: true });
+    }
+
+    function closeModal() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      backdrop.hidden = true;
+      document.documentElement.classList.remove('modal-open');
+      document.body.classList.remove('modal-open');
+      window.scrollTo(0, lockedY);
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+
+    document.querySelectorAll('[data-inquire-product]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal(btn.getAttribute('data-inquire-product'), btn);
+      });
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModal();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      var items = focusables();
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
+  function modalPayload(form) {
+    var product = form.product_name.value.trim();
+    var orderType = '';
+    var checked = form.querySelector('input[name="order_type"]:checked');
+    if (checked) orderType = checked.value;
+    var qty = parseInt(form.quantity.value, 10);
+    var name = form.organization_name.value.trim();
+    var email = form.work_email.value.trim();
+    var notes = form.notes.value.trim();
+    if (!product) return { error: 'Please choose a product from the catalog.', focus: form.product_name };
+    if (!orderType) return { error: 'Please choose personal retail order or business wholesale order.', focus: form.querySelector('input[name="order_type"]') };
+    if (!qty || qty < 1) return { error: 'Please enter a quantity of 1 or more.', focus: form.quantity };
+    if (!name) return { error: 'Please enter a name or business name.', focus: form.organization_name };
+    if (!EMAIL_RE.test(email)) return { error: 'Please enter a valid email.', focus: form.work_email };
+    return {
+      data: {
+        form_type: 'Product Inquiry',
+        product_name: product,
+        order_type: orderType,
+        quantity: String(qty),
+        organization_name: name,
+        work_email: email,
+        notes: notes,
+        _subject: 'New Saluenta Product Inquiry',
         _captcha: 'false',
         _template: 'table',
         _honey: ''
@@ -181,6 +294,8 @@
 
   setupNav();
   setupFilters();
+  setupInquiryModal();
   bindForm('seller-form', sellerPayload, 'Thank you. Your seller application was sent to Saluenta.');
   bindForm('buyer-form', buyerPayload, 'Thank you. Your inquiry was sent to Saluenta.');
+  bindForm('modal-form', modalPayload, 'Thank you. Your inquiry was sent to Saluenta.');
 })();
