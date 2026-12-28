@@ -66,8 +66,9 @@
     wholesaleCopy.forEach(function (el) { el.hidden = shopMode !== 'wholesale'; });
     if (status) {
       var modeLabel = shopMode === 'wholesale' ? 'wholesale' : 'retail';
+      var unit = shown === 1 ? 'item' : 'items';
       status.textContent = shown
-        ? 'Showing ' + shown + ' ' + modeLabel + ' items.'
+        ? 'Showing ' + shown + ' ' + modeLabel + ' ' + unit + '.'
         : 'No matching items.';
     }
     if (empty) empty.hidden = shown !== 0;
