@@ -3,6 +3,8 @@
 
   var ENDPOINT = 'https://formsubmit.co/ajax/sales@saluenta.com';
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var shopMode = 'retail';
+  var categoryFilter = 'all';
 
   function $(id) { return document.getElementById(id); }
 
@@ -24,41 +26,99 @@
     });
   }
 
-  function setupFilters() {
-    var buttons = document.querySelectorAll('[data-filter]');
-    var cards = document.querySelectorAll('[data-category]');
+  function currentQuery() {
+    var input = $('catalog-search');
+    return input ? input.value.trim().toLowerCase() : '';
+  }
+
+  function applyCatalog() {
+    var cards = document.querySelectorAll('#catalog-grid [data-category]');
     var status = $('filter-status');
-    if (!buttons.length || !cards.length) return;
-
-    function apply(filter) {
-      var shown = 0;
-      cards.forEach(function (card) {
-        var match = filter === 'all' || card.getAttribute('data-category') === filter;
-        card.hidden = !match;
-        if (match) shown += 1;
-      });
-      buttons.forEach(function (btn) {
-        var on = btn.getAttribute('data-filter') === filter;
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        if (btn.classList.contains('cat-card')) btn.classList.toggle('is-active', on && filter !== 'all');
-      });
-      if (status) {
-        status.textContent = filter === 'all'
-          ? 'Showing all catalog preview items.'
-          : 'Showing ' + filter + ' catalog preview items.';
-      }
-      return shown;
+    var empty = $('catalog-empty');
+    var query = currentQuery();
+    var shown = 0;
+    cards.forEach(function (card) {
+      var modes = (card.getAttribute('data-shop') || 'retail wholesale').split(/\s+/);
+      var hay = ((card.getAttribute('data-search') || '') + ' ' + card.textContent).toLowerCase();
+      var modeOk = modes.indexOf(shopMode) !== -1;
+      var catOk = categoryFilter === 'all' || card.getAttribute('data-category') === categoryFilter;
+      var queryOk = !query || hay.indexOf(query) !== -1;
+      var match = modeOk && catOk && queryOk;
+      card.hidden = !match;
+      if (match) shown += 1;
+    });
+    document.querySelectorAll('[data-filter]').forEach(function (btn) {
+      var on = btn.getAttribute('data-filter') === categoryFilter;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (btn.classList.contains('cat-card')) btn.classList.toggle('is-active', on && categoryFilter !== 'all');
+    });
+    document.querySelectorAll('[data-shop-mode]').forEach(function (btn) {
+      var on = btn.getAttribute('data-shop-mode') === shopMode;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('is-active', on);
+    });
+    document.querySelectorAll('[data-inquire-product]').forEach(function (btn) {
+      btn.textContent = shopMode === 'wholesale' ? 'Request wholesale order' : 'Request retail order';
+    });
+    var retailCopy = document.querySelectorAll('[data-mode-copy="retail"]');
+    var wholesaleCopy = document.querySelectorAll('[data-mode-copy="wholesale"]');
+    retailCopy.forEach(function (el) { el.hidden = shopMode !== 'retail'; });
+    wholesaleCopy.forEach(function (el) { el.hidden = shopMode !== 'wholesale'; });
+    if (status) {
+      var modeLabel = shopMode === 'wholesale' ? 'wholesale' : 'retail';
+      status.textContent = shown
+        ? 'Showing ' + shown + ' ' + modeLabel + ' items.'
+        : 'No matching items.';
     }
+    if (empty) empty.hidden = shown !== 0;
+  }
 
-    buttons.forEach(function (btn) {
+  function setShopMode(mode, scroll) {
+    shopMode = mode === 'wholesale' ? 'wholesale' : 'retail';
+    applyCatalog();
+    if (scroll) {
+      var catalog = $('catalog');
+      if (catalog) catalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function setupCatalogTools() {
+    var cards = document.querySelectorAll('#catalog-grid [data-category]');
+    if (!cards.length) return;
+
+    document.querySelectorAll('[data-filter]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        apply(btn.getAttribute('data-filter'));
+        categoryFilter = btn.getAttribute('data-filter') || 'all';
+        applyCatalog();
         var catalog = $('catalog');
         if (catalog && btn.classList.contains('cat-card')) catalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
 
-    apply('all');
+    document.querySelectorAll('[data-shop-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setShopMode(btn.getAttribute('data-shop-mode'), btn.hasAttribute('data-scroll-catalog'));
+      });
+    });
+
+    var search = $('catalog-search');
+    if (search) {
+      search.addEventListener('input', applyCatalog);
+    }
+    var reset = $('catalog-reset');
+    if (reset) {
+      reset.addEventListener('click', function () {
+        categoryFilter = 'all';
+        if (search) search.value = '';
+        applyCatalog();
+        if (search) search.focus();
+      });
+    }
+
+    var params = new URLSearchParams(location.search);
+    if (params.get('mode') === 'wholesale' || location.hash === '#wholesale') shopMode = 'wholesale';
+    if (params.get('mode') === 'retail' || location.hash === '#retail') shopMode = 'retail';
+    applyCatalog();
   }
 
   function selectedCategories(form) {
@@ -201,19 +261,47 @@
       );
     }
 
+    function applyModalMode(mode) {
+      var retail = form.querySelector('input[name="order_type"][value="Personal retail order"]');
+      var wholesale = form.querySelector('input[name="order_type"][value="Business wholesale order"]');
+      var qty = form.quantity;
+      var name = form.organization_name;
+      var nameLabel = $('modal-name-label');
+      var qtyLabel = $('modal-qty-label');
+      var qtyHint = $('modal-qty-hint');
+      if (mode === 'wholesale') {
+        if (wholesale) wholesale.checked = true;
+        qty.value = '';
+        qty.placeholder = 'Enter case or bulk quantity';
+        if (qtyLabel) qtyLabel.textContent = 'Case or bulk quantity';
+        if (qtyHint) qtyHint.hidden = false;
+        if (nameLabel) nameLabel.textContent = 'Business name';
+        name.placeholder = 'Pharmacy, clinic, or business name';
+      } else {
+        if (retail) retail.checked = true;
+        qty.value = '1';
+        qty.placeholder = '';
+        if (qtyLabel) qtyLabel.textContent = 'Quantity';
+        if (qtyHint) qtyHint.hidden = true;
+        if (nameLabel) nameLabel.textContent = 'Your name';
+        name.placeholder = 'Your name';
+      }
+    }
+
     function openModal(productName, trigger) {
       lastFocus = trigger || document.activeElement;
       lockedY = window.scrollY || window.pageYOffset || 0;
       form.reset();
       form.dataset.product = productName || '';
       productInput.value = productName || '';
+      applyModalMode(shopMode);
       form.querySelector('.form-msg').textContent = '';
       form.querySelector('.form-msg').className = 'form-msg';
       modal.hidden = false;
       backdrop.hidden = false;
       document.documentElement.classList.add('modal-open');
       document.body.classList.add('modal-open');
-      var first = form.querySelector('input[name="order_type"]') || closeBtn;
+      var first = form.querySelector('input[name="order_type"]:checked') || closeBtn;
       first.focus({ preventScroll: true });
     }
 
@@ -231,6 +319,12 @@
       btn.addEventListener('click', function (e) {
         e.preventDefault();
         openModal(btn.getAttribute('data-inquire-product'), btn);
+      });
+    });
+
+    form.querySelectorAll('input[name="order_type"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        applyModalMode(radio.value === 'Business wholesale order' ? 'wholesale' : 'retail');
       });
     });
 
@@ -272,8 +366,8 @@
     var notes = form.notes.value.trim();
     if (!product) return { error: 'Please choose a product from the catalog.', focus: form.product_name };
     if (!orderType) return { error: 'Please choose personal retail order or business wholesale order.', focus: form.querySelector('input[name="order_type"]') };
-    if (!qty || qty < 1) return { error: 'Please enter a quantity of 1 or more.', focus: form.quantity };
-    if (!name) return { error: 'Please enter a name or business name.', focus: form.organization_name };
+    if (!qty || qty < 1) return { error: orderType === 'Business wholesale order' ? 'Please enter a case or bulk quantity.' : 'Please enter a quantity of 1 or more.', focus: form.quantity };
+    if (!name) return { error: orderType === 'Business wholesale order' ? 'Please enter a business name.' : 'Please enter your name.', focus: form.organization_name };
     if (!EMAIL_RE.test(email)) return { error: 'Please enter a valid email.', focus: form.work_email };
     return {
       data: {
@@ -284,6 +378,7 @@
         organization_name: name,
         work_email: email,
         notes: notes,
+        shop_mode: shopMode,
         _subject: 'New Saluenta Product Inquiry',
         _captcha: 'false',
         _template: 'table',
@@ -293,7 +388,7 @@
   }
 
   setupNav();
-  setupFilters();
+  setupCatalogTools();
   setupInquiryModal();
   bindForm('seller-form', sellerPayload, 'Thank you. Your seller application was sent to Saluenta.');
   bindForm('buyer-form', buyerPayload, 'Thank you. Your inquiry was sent to Saluenta.');
