@@ -33,12 +33,13 @@
         <a href="#categories">Categories</a>
         <a href="#catalog">Catalog</a>
         <a href="#sell">Sell</a>
+        <a href="about.html">About Us</a>
         <a href="#inquire">Inquire</a>
         <a href="faq.html">FAQ</a>
       </nav>
       <div class="header-cta">
-        <a class="btn btn-outline" href="#sell">Sell on Saluenta</a>
-        <a class="btn btn-teal" href="#inquire">Wholesale inquiry</a>
+        <a class="btn btn-outline" href="index.html?mode=retail#catalog">Retail Shoppers</a>
+        <a class="btn btn-teal" href="index.html?mode=wholesale#catalog">Wholesale Buyers</a>
       </div>
     </div>
   </header>
@@ -51,8 +52,8 @@
           <h1>Healthcare supplies for homes, pharmacies, and clinics.</h1>
           <p class="lead">Saluenta is an independent multivendor healthcare marketplace for everyday consumers and for pharmacies, clinics, and business buyers. We are launching in the US first and expanding internationally.</p>
           <div class="hero-actions">
-            <a class="btn btn-teal btn-big" href="#catalog">Browse catalog preview</a>
-            <a class="btn btn-ghost btn-big" href="#sell">Sell on Saluenta</a>
+            <a class="btn btn-teal btn-big" href="index.html?mode=retail#catalog" data-shop-mode="retail" data-scroll-catalog>Retail Shoppers</a>
+            <a class="btn btn-ghost btn-big" href="index.html?mode=wholesale#catalog" data-shop-mode="wholesale" data-scroll-catalog>Wholesale Buyers</a>
           </div>
           <ul class="hero-points">
             <li>Retail shopping for everyday consumers</li>
@@ -67,7 +68,7 @@
             <img src="assets/shotblocker.jpg" srcset="assets/shotblocker-768.jpg 768w, assets/shotblocker.jpg 1152w" sizes="(max-width: 760px) 45vw, 18vw" width="1152" height="864" alt="Bionix ShotBlocker injection aid pack" decoding="async">
             <img src="assets/skingrip-g7.jpg" srcset="assets/skingrip-g7-768.jpg 768w, assets/skingrip-g7.jpg 1152w" sizes="(max-width: 760px) 45vw, 18vw" width="1152" height="864" alt="Skin Grip Dexcom G7 and Stelo CGM patches" decoding="async">
           </div>
-          <figcaption>Catalog preview: diabetic and cooling care, first aid support, and healthcare accessories.</figcaption>
+          <figcaption>Diabetic and cooling care, first aid support, and healthcare accessories.</figcaption>
         </figure>
       </div>
     </section>
@@ -85,7 +86,7 @@
       <div class="wrap">
         <span class="eyebrow">Core categories</span>
         <h2>Four marketplace categories</h2>
-        <p class="lead">Choose a category to filter the upcoming catalog preview. Saluenta is built for everyday care, first aid, professional equipment, and healthcare accessories.</p>
+        <p class="lead">Choose a category to filter the catalog. Saluenta is built for everyday care, first aid, professional equipment, and healthcare accessories.</p>
         <div class="filters" role="toolbar" aria-label="Catalog categories">
           <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All categories</button>
           <button class="filter-btn" type="button" data-filter="Everyday Healthcare" aria-pressed="false">Everyday Healthcare</button>
@@ -120,118 +121,131 @@
 
     <section class="section section-alt" id="catalog">
       <div class="wrap">
-        <span class="eyebrow">Coming soon</span>
-        <h2>Upcoming marketplace catalog preview</h2>
-        <p class="lead">This is a preview of the Saluenta catalog, not a live store. Featured areas include diabetic and cooling care, first aid essentials, diagnostics, and professional clinic supplies. Everyday shoppers and business buyers can send a buy or wholesale inquiry.</p>
-        <p class="catalog-note">Catalog preview only. Online ordering is not open yet. Personal retail orders and business wholesale orders are both welcome.</p>
-        <p class="filter-status" id="filter-status" aria-live="polite">Showing all catalog preview items.</p>
+        <span class="eyebrow">Shop Saluenta</span>
+        <h2>Healthcare catalog</h2>
+        <p class="lead" data-mode-copy="retail">Retail shoppers can request single units for everyday home and travel healthcare needs.</p>
+        <p class="lead" data-mode-copy="wholesale" hidden>Wholesale buyers such as independent pharmacies, clinics, and medical offices can request case and bulk quantities, volume pricing, and dedicated business support.</p>
+        <p class="catalog-note">Online checkout is launching soon. You can request a retail or wholesale order directly now.</p>
+        <div class="mode-switch" role="group" aria-label="Shopping experience">
+          <button type="button" data-shop-mode="retail" aria-pressed="true">Retail Shoppers</button>
+          <button type="button" data-shop-mode="wholesale" aria-pressed="false">Wholesale Buyers</button>
+        </div>
+        <div class="search-row">
+          <label class="skip" for="catalog-search">Search products</label>
+          <input id="catalog-search" type="search" placeholder="Search by product, category, or use" autocomplete="off">
+          <button class="btn btn-outline" id="catalog-reset" type="button">Reset</button>
+        </div>
+        <p class="filter-status" id="filter-status" aria-live="polite">Showing retail items.</p>
+        <p class="catalog-empty" id="catalog-empty" hidden>No products match this search. Try another word, or use Reset to see the full catalog.</p>
         <div class="grid" id="catalog-grid">
-          <article class="pcard" data-category="Everyday Healthcare">
+          <article class="pcard" data-category="Everyday Healthcare" data-shop="retail wholesale" data-search="frio cooling wallet insulin pens travel cooling everyday healthcare">
             <div class="pcard-media">
               <img src="assets/frio-hero.jpg" srcset="assets/frio-hero-768.jpg 768w, assets/frio-hero.jpg 1152w" sizes="(max-width: 760px) calc(100vw - 40px), 30vw" width="1152" height="864" alt="FRIO Individual Cooling Wallet in blue" loading="lazy" decoding="async">
             </div>
             <div class="pcard-body">
-              <span class="badge">Catalog preview</span>
               <span class="pcard-cat">Everyday Healthcare</span>
               <h3>FRIO Individual Cooling Wallet</h3>
               <p>Evaporative cooling wallet that helps keep insulin and similar pens cool while traveling. No ice or fridge needed.</p>
-              <button class="btn btn-outline" type="button" data-inquire-product="FRIO Individual Cooling Wallet">Buy or wholesale inquiry</button>
+              <button class="btn btn-outline" type="button" data-inquire-product="FRIO Individual Cooling Wallet">Request retail order</button>
             </div>
           </article>
-          <article class="pcard" data-category="Everyday Healthcare">
+          <article class="pcard" data-category="Everyday Healthcare" data-shop="retail wholesale" data-search="bionix shotblocker injection aid shots home clinic everyday healthcare">
             <div class="pcard-media">
               <img src="assets/shotblocker.jpg" srcset="assets/shotblocker-768.jpg 768w, assets/shotblocker.jpg 1152w" sizes="(max-width: 760px) calc(100vw - 40px), 30vw" width="1152" height="864" alt="Bionix ShotBlocker injection aid pack" loading="lazy" decoding="async">
             </div>
             <div class="pcard-body">
-              <span class="badge">Catalog preview</span>
               <span class="pcard-cat">Everyday Healthcare</span>
               <h3>Bionix ShotBlocker Injection Aid</h3>
-              <p>Drug free injection aid pressed on the skin to help make shots feel easier. Preview listing for home and clinic buyers.</p>
-              <button class="btn btn-outline" type="button" data-inquire-product="Bionix ShotBlocker Injection Aid">Buy or wholesale inquiry</button>
+              <p>Drug free injection aid pressed on the skin to help make shots feel easier. Useful for home and clinic buyers.</p>
+              <button class="btn btn-outline" type="button" data-inquire-product="Bionix ShotBlocker Injection Aid">Request retail order</button>
             </div>
           </article>
-          <article class="pcard" data-category="Healthcare Accessories">
+          <article class="pcard" data-category="Healthcare Accessories" data-shop="retail wholesale" data-search="skin grip libre 3 cgm patches glucose monitor adhesive healthcare accessories">
             <div class="pcard-media">
               <img src="assets/skingrip-libre3.jpg" srcset="assets/skingrip-libre3-768.jpg 768w, assets/skingrip-libre3.jpg 1152w" sizes="(max-width: 760px) calc(100vw - 40px), 30vw" width="1152" height="864" alt="Skin Grip Libre 3 CGM patches" loading="lazy" decoding="async">
             </div>
             <div class="pcard-body">
-              <span class="badge">Catalog preview</span>
               <span class="pcard-cat">Healthcare Accessories</span>
               <h3>Skin Grip Libre 3 CGM Patches</h3>
               <p>Adhesive patches that help keep a Libre 3 glucose monitor in place through daily wear, showers, and activity.</p>
-              <button class="btn btn-outline" type="button" data-inquire-product="Skin Grip Libre 3 CGM Patches">Buy or wholesale inquiry</button>
+              <button class="btn btn-outline" type="button" data-inquire-product="Skin Grip Libre 3 CGM Patches">Request retail order</button>
             </div>
           </article>
-          <article class="pcard" data-category="Healthcare Accessories">
+          <article class="pcard" data-category="Healthcare Accessories" data-shop="retail wholesale" data-search="skin grip dexcom g7 stelo cgm patches glucose monitor healthcare accessories">
             <div class="pcard-media">
               <img src="assets/skingrip-g7.jpg" srcset="assets/skingrip-g7-768.jpg 768w, assets/skingrip-g7.jpg 1152w" sizes="(max-width: 760px) calc(100vw - 40px), 30vw" width="1152" height="864" alt="Skin Grip Dexcom G7 and Stelo CGM patches" loading="lazy" decoding="async">
             </div>
             <div class="pcard-body">
-              <span class="badge">Catalog preview</span>
               <span class="pcard-cat">Healthcare Accessories</span>
               <h3>Skin Grip Dexcom G7 and Stelo CGM Patches</h3>
               <p>Adhesive patches made to help keep Dexcom G7 or Stelo glucose monitors secure during daily wear.</p>
-              <button class="btn btn-outline" type="button" data-inquire-product="Skin Grip Dexcom G7 and Stelo CGM Patches">Buy or wholesale inquiry</button>
+              <button class="btn btn-outline" type="button" data-inquire-product="Skin Grip Dexcom G7 and Stelo CGM Patches">Request retail order</button>
             </div>
           </article>
-          <article class="pcard" data-category="First Aid">
-            <div class="pcard-media"><div class="pcard-fallback">First Aid</div></div>
+          <article class="pcard" data-category="First Aid" data-shop="retail wholesale" data-search="compact home first aid kit office clinic emergency supplies first aid">
+            <div class="pcard-media">
+              <img src="assets/images/first-aid-kit.jpg" width="1600" height="1067" alt="Compact first aid kits on a white surface" loading="lazy" decoding="async">
+            </div>
             <div class="pcard-body">
-              <span class="badge">Catalog preview</span>
               <span class="pcard-cat">First Aid</span>
               <h3>Compact Home First Aid Kit</h3>
-              <p>A practical kit preview for homes, offices, and small clinics that need everyday first aid essentials on hand.</p>
-              <button class="btn btn-outline" type="button" data-inquire-product="Compact Home First Aid Kit">Buy or wholesale inquiry</button>
+              <p>A practical kit for homes, offices, and small clinics that need everyday first aid essentials on hand.</p>
+              <button class="btn btn-outline" type="button" data-inquire-product="Compact Home First Aid Kit">Request retail order</button>
             </div>
           </article>
-          <article class="pcard" data-category="First Aid">
-            <div class="pcard-media"><div class="pcard-fallback">Wound Care</div></div>
+          <article class="pcard" data-category="First Aid" data-shop="retail wholesale" data-search="sterile gauze wound care pack wraps bandage home clinic first aid">
+            <div class="pcard-media">
+              <img src="assets/images/gauze-wound-care.jpg" width="1600" height="1067" alt="Sterile gauze and wound care supplies on a white surface" loading="lazy" decoding="async">
+            </div>
             <div class="pcard-body">
-              <span class="badge">Catalog preview</span>
               <span class="pcard-cat">First Aid</span>
               <h3>Sterile Gauze and Wound Care Pack</h3>
-              <p>Preview listing for sterile gauze, wraps, and basic wound care supplies used at home and in clinics.</p>
-              <button class="btn btn-outline" type="button" data-inquire-product="Sterile Gauze and Wound Care Pack">Buy or wholesale inquiry</button>
+              <p>Sterile gauze, wraps, and basic wound care supplies used at home and in clinics.</p>
+              <button class="btn btn-outline" type="button" data-inquire-product="Sterile Gauze and Wound Care Pack">Request retail order</button>
             </div>
           </article>
-          <article class="pcard" data-category="Everyday Healthcare">
-            <div class="pcard-media"><div class="pcard-fallback">Diagnostics</div></div>
+          <article class="pcard" data-category="Everyday Healthcare" data-shop="retail wholesale" data-search="digital thermometer temperature check home clinic diagnostics everyday healthcare">
+            <div class="pcard-media">
+              <img src="assets/images/digital-thermometer.jpg" width="1600" height="1067" alt="Digital thermometer on a light blue surface" loading="lazy" decoding="async">
+            </div>
             <div class="pcard-body">
-              <span class="badge">Catalog preview</span>
               <span class="pcard-cat">Everyday Healthcare</span>
               <h3>Digital Thermometer</h3>
-              <p>Home diagnostic preview for fast temperature checks. Also suited to clinic intake and wholesale buyers.</p>
-              <button class="btn btn-outline" type="button" data-inquire-product="Digital Thermometer">Buy or wholesale inquiry</button>
+              <p>Home diagnostic tool for fast temperature checks. Also suited to clinic intake and wholesale buyers.</p>
+              <button class="btn btn-outline" type="button" data-inquire-product="Digital Thermometer">Request retail order</button>
             </div>
           </article>
-          <article class="pcard" data-category="Everyday Healthcare">
-            <div class="pcard-media"><div class="pcard-fallback">Diagnostics</div></div>
+          <article class="pcard" data-category="Everyday Healthcare" data-shop="retail wholesale" data-search="upper arm blood pressure monitor cuff home clinic diagnostics everyday healthcare">
+            <div class="pcard-media">
+              <img src="assets/images/blood-pressure-monitor.jpg" width="1600" height="1067" alt="Upper arm blood pressure monitor and cuff on a white surface" loading="lazy" decoding="async">
+            </div>
             <div class="pcard-body">
-              <span class="badge">Catalog preview</span>
               <span class="pcard-cat">Everyday Healthcare</span>
               <h3>Upper Arm Blood Pressure Monitor</h3>
-              <p>Preview listing for a home and clinic diagnostic device used to check blood pressure.</p>
-              <button class="btn btn-outline" type="button" data-inquire-product="Upper Arm Blood Pressure Monitor">Buy or wholesale inquiry</button>
+              <p>Home and clinic diagnostic device used to check blood pressure.</p>
+              <button class="btn btn-outline" type="button" data-inquire-product="Upper Arm Blood Pressure Monitor">Request retail order</button>
             </div>
           </article>
-          <article class="pcard" data-category="Professional Medical Equipment">
-            <div class="pcard-media"><div class="pcard-fallback">Clinic Supplies</div></div>
+          <article class="pcard" data-category="Professional Medical Equipment" data-shop="retail wholesale" data-search="nitrile exam gloves clinic pharmacy care volume professional medical equipment">
+            <div class="pcard-media">
+              <img src="assets/images/nitrile-exam-gloves.jpg" width="1600" height="1067" alt="Blue nitrile exam gloves on a white surface" loading="lazy" decoding="async">
+            </div>
             <div class="pcard-body">
-              <span class="badge">Catalog preview</span>
               <span class="pcard-cat">Professional Medical Equipment</span>
               <h3>Nitrile Exam Gloves</h3>
-              <p>Professional clinic supply preview for exam rooms, pharmacies, and care settings that buy in volume.</p>
-              <button class="btn btn-outline" type="button" data-inquire-product="Nitrile Exam Gloves">Buy or wholesale inquiry</button>
+              <p>Professional clinic supply for exam rooms, pharmacies, and care settings that buy in volume.</p>
+              <button class="btn btn-outline" type="button" data-inquire-product="Nitrile Exam Gloves">Request wholesale order</button>
             </div>
           </article>
-          <article class="pcard" data-category="Professional Medical Equipment">
-            <div class="pcard-media"><div class="pcard-fallback">Practice Care</div></div>
+          <article class="pcard" data-category="Professional Medical Equipment" data-shop="retail wholesale" data-search="clinic supply starter pack practice wholesale professional medical equipment gauze gloves mask">
+            <div class="pcard-media">
+              <img src="assets/images/clinic-supply-pack.jpg" width="1600" height="1067" alt="Clinic supply assortment with gauze, gloves, tape, and masks" loading="lazy" decoding="async">
+            </div>
             <div class="pcard-body">
-              <span class="badge">Catalog preview</span>
               <span class="pcard-cat">Professional Medical Equipment</span>
               <h3>Clinic Supply Starter Pack</h3>
-              <p>Preview assortment of professional clinic supplies for practices preparing wholesale purchasing.</p>
-              <button class="btn btn-outline" type="button" data-inquire-product="Clinic Supply Starter Pack">Buy or wholesale inquiry</button>
+              <p>Assortment of professional clinic supplies for practices preparing wholesale purchasing.</p>
+              <button class="btn btn-outline" type="button" data-inquire-product="Clinic Supply Starter Pack">Request wholesale order</button>
             </div>
           </article>
         </div>
@@ -250,6 +264,17 @@
           <article class="term-card"><strong>5% commission on wholesale orders</strong><p>Wholesale orders carry a 5% commission, so business volume stays efficient for sellers.</p></article>
           <article class="term-card"><strong>Sellers control their own inventory and fulfillment</strong><p>Sellers manage their own inventory and fulfill their own orders.</p></article>
           <article class="term-card"><strong>Payouts eligible 7 days after confirmed delivery</strong><p>Seller payouts become eligible 7 days after confirmed delivery.</p></article>
+        </div>
+        <div id="verification">
+          <h2 class="verify-heading">How Seller Verification Works</h2>
+          <p class="lead">Every seller is manually vetted before going live to protect patients, pharmacies, and healthcare buyers.</p>
+          <ol class="verify-list">
+            <li><span class="verify-num">1</span><div><strong>Business registration and identity review</strong><p>We confirm the seller business details and identity before any listing review begins.</p></div></li>
+            <li><span class="verify-num">2</span><div><strong>Brand authorization or verified distributor documentation</strong><p>Sellers must show brand authorization or verified distributor documents for the products they list.</p></div></li>
+            <li><span class="verify-num">3</span><div><strong>Healthcare product compliance and labeling review</strong><p>We review product compliance and labeling so buyers can shop with clearer information.</p></div></li>
+            <li><span class="verify-num">4</span><div><strong>Catalog accuracy and fulfillment readiness check</strong><p>We check that catalog details are accurate and that the seller can fulfill orders.</p></div></li>
+            <li><span class="verify-num">5</span><div><strong>Manual approval and ongoing quality monitoring</strong><p>Approved sellers go live only after manual review, and quality is monitored after launch.</p></div></li>
+          </ol>
         </div>
       </div>
     </section>
@@ -380,6 +405,7 @@
         <a href="#categories">Categories</a>
         <a href="#catalog">Catalog</a>
         <a href="#sell">Sell on Saluenta</a>
+        <a href="about.html">About Us</a>
         <a href="#inquire">Inquire</a>
         <a href="faq.html">FAQ</a>
         <a href="policies.html">Privacy and terms</a>
@@ -422,12 +448,13 @@
           </div>
         </div>
         <div class="field">
-          <label for="modal-qty">Quantity</label>
+          <label for="modal-qty" id="modal-qty-label">Quantity</label>
           <input id="modal-qty" name="quantity" type="number" min="1" step="1" value="1" inputmode="numeric" required>
+          <span class="hint" id="modal-qty-hint" hidden>Enter the number of cases or bulk units you need.</span>
         </div>
         <div class="field">
-          <label for="modal-name">Name or business name</label>
-          <input id="modal-name" name="organization_name" type="text" autocomplete="organization" placeholder="Your name or business name" required>
+          <label for="modal-name" id="modal-name-label">Your name</label>
+          <input id="modal-name" name="organization_name" type="text" autocomplete="organization" placeholder="Your name" required>
         </div>
         <div class="field">
           <label for="modal-email">Email</label>
