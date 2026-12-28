@@ -3,220 +3,388 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Saluenta | Diabetes Supplies &amp; Insulin Cooling Wallets</title>
-  <meta name="description" content="Insulin cooling wallets and patches for glucose monitors, for pharmacies, clinics, and everyday shoppers. Email us for wholesale pricing.">
-  <meta name="theme-color" content="#F5F3EE">
+  <title>Saluenta Healthcare Marketplace</title>
+  <meta name="description" content="Saluenta is an independent multivendor healthcare marketplace for everyday consumers, pharmacies, clinics, and business buyers. Launching in the US first.">
+  <meta name="theme-color" content="#0B1F3A">
   <link rel="canonical" href="https://saluenta.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Saluenta | Diabetes Supplies &amp; Insulin Cooling Wallets">
-  <meta property="og:description" content="Insulin cooling wallets and patches for glucose monitors, for pharmacies, clinics, and everyday shoppers.">
+  <meta property="og:title" content="Saluenta Healthcare Marketplace">
+  <meta property="og:description" content="Independent multivendor healthcare marketplace for everyday consumers and business buyers. Launching in the US first.">
   <meta property="og:url" content="https://saluenta.com/">
   <meta property="og:site_name" content="Saluenta">
   <meta property="og:image" content="https://saluenta.com/assets/frio-hero.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="home">
+<body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header id="site-header" class="header"></header>
+  <header class="header">
+    <div class="wrap header-in">
+      <a class="logo" href="index.html" aria-label="Saluenta home">
+        <img src="assets/saluenta-logo-transparent.png" alt="Saluenta" width="432" height="101">
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="#categories">Categories</a>
+        <a href="#catalog">Catalog</a>
+        <a href="#sell">Sell</a>
+        <a href="#inquire">Inquire</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-outline" href="#sell">Sell on Saluenta</a>
+        <a class="btn btn-teal" href="#inquire">Wholesale inquiry</a>
+      </div>
+    </div>
+  </header>
 
   <main id="main">
-    <!-- HERO -->
     <section class="hero">
       <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1>Everyday diabetes &amp; home health supplies.</h1>
-          <p class="hero-sub">Insulin cooling wallets for pharmacies, clinics, and everyday shoppers. Easy to order, and shipped fast from the U.S.</p>
-          <p class="hero-price">FRIO Individual Cooling Wallet: $26.06 for members, $28.95 for guests. Join free and get restock alerts by email.</p>
-          <div class="home-actions"><a class="btn btn-ink btn-big" href="account.html?mode=create">Create a Free Account</a><a class="btn btn-outline btn-big" href="shop.html">Shop Supplies</a></div>
+        <div>
+          <span class="eyebrow">Independent healthcare marketplace</span>
+          <h1>Healthcare supplies for homes, pharmacies, and clinics.</h1>
+          <p class="lead">Saluenta is an independent multivendor healthcare marketplace for everyday consumers and for pharmacies, clinics, and business buyers. We are launching in the US first and expanding internationally.</p>
+          <div class="hero-actions">
+            <a class="btn btn-teal btn-big" href="#catalog">Browse catalog preview</a>
+            <a class="btn btn-ghost btn-big" href="#sell">Sell on Saluenta</a>
+          </div>
+          <ul class="hero-points">
+            <li>Retail shopping for everyday consumers</li>
+            <li>Wholesale supply for pharmacies, clinics, and business buyers</li>
+            <li>Independent sellers list, stock, and fulfill their own products</li>
+          </ul>
         </div>
-        <figure class="hero-media">
-          <img src="assets/frio-hero.jpg" srcset="assets/frio-hero-768.jpg 768w, assets/frio-hero.jpg 1152w" sizes="(max-width: 860px) calc(100vw - 40px), 46vw" width="1152" height="864" alt="FRIO Individual Cooling Wallet in blue on a warm stone surface" fetchpriority="high" decoding="async">
+        <figure class="hero-panel">
+          <div class="hero-collage">
+            <img src="assets/frio-hero.jpg" srcset="assets/frio-hero-768.jpg 768w, assets/frio-hero.jpg 1152w" sizes="(max-width: 760px) 45vw, 18vw" width="1152" height="864" alt="FRIO Individual Cooling Wallet in blue" fetchpriority="high" decoding="async">
+            <img src="assets/skingrip-libre3.jpg" srcset="assets/skingrip-libre3-768.jpg 768w, assets/skingrip-libre3.jpg 1152w" sizes="(max-width: 760px) 45vw, 18vw" width="1152" height="864" alt="Skin Grip Libre 3 CGM patches" decoding="async">
+            <img src="assets/shotblocker.jpg" srcset="assets/shotblocker-768.jpg 768w, assets/shotblocker.jpg 1152w" sizes="(max-width: 760px) 45vw, 18vw" width="1152" height="864" alt="Bionix ShotBlocker injection aid pack" decoding="async">
+            <img src="assets/skingrip-g7.jpg" srcset="assets/skingrip-g7-768.jpg 768w, assets/skingrip-g7.jpg 1152w" sizes="(max-width: 760px) 45vw, 18vw" width="1152" height="864" alt="Skin Grip Dexcom G7 and Stelo CGM patches" decoding="async">
+          </div>
+          <figcaption>Catalog preview: diabetic and cooling care, first aid support, and healthcare accessories.</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- WHAT WE SUPPLY -->
-    <section class="supply" id="supply">
+    <section class="trust" aria-label="Marketplace highlights">
+      <div class="wrap trust-grid">
+        <div class="trust-item"><strong>B2C and B2B</strong><span>One marketplace for homes and professional buyers.</span></div>
+        <div class="trust-item"><strong>US launch first</strong><span>International expansion follows the US opening.</span></div>
+        <div class="trust-item"><strong>Multivendor</strong><span>Independent sellers, not a single warehouse catalog.</span></div>
+        <div class="trust-item"><strong>Clear seller terms</strong><span>Free listings, published commissions, seller fulfillment.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
       <div class="wrap">
-        <h2>What We Sell</h2>
-        <p class="lead">A simple product that people with diabetes use every day.</p>
-
-        <ol class="kit">
-          <li><span class="kit-num">1</span><div><strong>FRIO Individual Cooling Wallet</strong><span>Keeps insulin and GLP 1 pens cool while you travel. No ice or fridge needed.</span></div></li>
-        </ol>
-
-        <div class="photos">
-          <figure><img src="assets/frio-lifestyle.jpg" srcset="assets/frio-lifestyle-640.jpg 640w, assets/frio-lifestyle.jpg 1152w" sizes="(max-width: 860px) calc(100vw - 40px), 60vw" width="1152" height="864" alt="FRIO Individual Cooling Wallet in blue beside its cooling insert" loading="lazy" decoding="async"></figure>
-          <figure><img src="assets/frio-detail.jpg" srcset="assets/frio-detail-640.jpg 640w, assets/frio-detail.jpg 1152w" sizes="(max-width: 860px) calc(100vw - 40px), 36vw" width="1152" height="864" alt="Open FRIO Individual Cooling Wallet in blue" loading="lazy" decoding="async"></figure>
+        <span class="eyebrow">Core categories</span>
+        <h2>Four marketplace categories</h2>
+        <p class="lead">Choose a category to filter the upcoming catalog preview. Saluenta is built for everyday care, first aid, professional equipment, and healthcare accessories.</p>
+        <div class="filters" role="toolbar" aria-label="Catalog categories">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All categories</button>
+          <button class="filter-btn" type="button" data-filter="Everyday Healthcare" aria-pressed="false">Everyday Healthcare</button>
+          <button class="filter-btn" type="button" data-filter="First Aid" aria-pressed="false">First Aid</button>
+          <button class="filter-btn" type="button" data-filter="Professional Medical Equipment" aria-pressed="false">Professional Medical Equipment</button>
+          <button class="filter-btn" type="button" data-filter="Healthcare Accessories" aria-pressed="false">Healthcare Accessories</button>
         </div>
-
-        <ul class="why">
-          <li>Genuine, factory sealed products from trusted brands</li>
-          <li>Ready to sell packs for pharmacy counters and patients</li>
-          <li>Fast shipping from the United States</li>
-          <li>Clear wholesale prices by email, with no hassle</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- SHOP -->
-    <section class="home-shop" id="shop">
-      <div class="wrap">
-        <h2>Shop Our Products</h2>
-        <p class="lead">Add items to your cart, or open any product to see full details and pricing.</p>
-        <div class="grid" id="home-grid"></div>
-        <p class="prelaunch" id="home-prelaunch"></p>
-      </div>
-    </section>
-
-    <!-- ACCOUNTS -->
-    <section class="contact" id="accounts">
-      <div class="wrap">
-        <span class="pcard-cat">Saluenta accounts</span>
-        <h2>A free account. Lower prices every time you order.</h2>
-        <p class="lead">Create a free Saluenta Member account and get 10% off member pricing instead of guest prices, whether you are buying for yourself or stocking a pharmacy, clinic, or care facility.</p>
-        <ul class="why">
-          <li><strong>10% off member pricing on every order.</strong> Signed in members pay 10% less than guests on the same products.</li>
-          <li><strong>Email updates and restock alerts.</strong> Creating a member account subscribes you to Saluenta email updates and restock alerts. You can unsubscribe anytime.</li>
-          <li><strong>Faster reorders.</strong> Your order history and saved shipping details are kept in your account.</li>
-          <li><strong>Wholesale pricing for pharmacies and clinics.</strong> Business accounts can see tiered volume pricing and order in larger quantities.</li>
-          <li><strong>A real person to help.</strong> Pharmacies and clinics can reach our sales team directly at <a href="mailto:sales@saluenta.com" style="text-decoration:underline">sales@saluenta.com</a>.</li>
-        </ul>
-        <div class="home-actions"><a class="btn btn-ink btn-big" href="account.html?mode=create">Create a free account</a><a class="btn btn-outline btn-big" href="account.html?mode=create&amp;type=business">Pharmacies &amp; clinics: open a business account</a></div>
-        <p style="margin-top:14px"><a href="account.html" style="text-decoration:underline">Already have an account? Sign in</a></p>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <h2>Contact Us</h2>
-        <p class="lead">Tap the option that fits you, and it will open an email to the right team.</p>
-
-        <div class="cards">
-          <a class="card" href="mailto:sales@saluenta.com?subject=Wholesale%20Pricing%20Request">
-            <span class="card-label">Pharmacies &amp; Clinics: Orders &amp; Pricing</span>
-            <span class="card-mail">sales@saluenta.com</span>
-            <span class="card-cta">Tap to email &rarr;</span>
-          </a>
-          <a class="card" href="mailto:support@saluenta.com?subject=Support%20Request">
-            <span class="card-label">Customers: Questions &amp; Help</span>
-            <span class="card-mail">support@saluenta.com</span>
-            <span class="card-cta">Tap to email &rarr;</span>
-          </a>
-          <a class="card" href="mailto:purchasing@saluenta.com?subject=Supplier%20Offer">
-            <span class="card-label">Brands &amp; Suppliers: Sell to Us</span>
-            <span class="card-mail">purchasing@saluenta.com</span>
-            <span class="card-cta">Tap to email &rarr;</span>
-          </a>
+        <div class="cat-grid">
+          <button class="cat-card" type="button" data-filter="Everyday Healthcare">
+            <span class="cat-icon" aria-hidden="true">01</span>
+            <h3>Everyday Healthcare</h3>
+            <p>Daily care supplies for home use, including diabetic and cooling care.</p>
+          </button>
+          <button class="cat-card" type="button" data-filter="First Aid">
+            <span class="cat-icon" aria-hidden="true">02</span>
+            <h3>First Aid</h3>
+            <p>Home and workplace first aid essentials for fast, practical care.</p>
+          </button>
+          <button class="cat-card" type="button" data-filter="Professional Medical Equipment">
+            <span class="cat-icon" aria-hidden="true">03</span>
+            <h3>Professional Medical Equipment</h3>
+            <p>Clinic and practice supplies for professional healthcare settings.</p>
+          </button>
+          <button class="cat-card" type="button" data-filter="Healthcare Accessories">
+            <span class="cat-icon" aria-hidden="true">04</span>
+            <h3>Healthcare Accessories</h3>
+            <p>Support products that help people use and protect everyday devices.</p>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- EMAIL UPDATES -->
-    <section class="updates" id="updates">
-      <div class="wrap updates-in">
-        <h2>Get Updates from Saluenta</h2>
-        <p class="lead">Sign up to hear about new diabetes and home health supplies, restocks, and special offers.</p>
+    <section class="section section-alt" id="catalog">
+      <div class="wrap">
+        <span class="eyebrow">Coming soon</span>
+        <h2>Upcoming marketplace catalog preview</h2>
+        <p class="lead">This is a preview of the Saluenta catalog, not a live store. Featured areas include diabetic and cooling care, first aid essentials, diagnostics, and professional clinic supplies. Pharmacies, clinics, and business buyers can send a wholesale inquiry.</p>
+        <p class="catalog-note">Catalog preview only. Online ordering is not open yet. Use the wholesale inquiry form for B2B pricing and availability.</p>
+        <p class="filter-status" id="filter-status" aria-live="polite">Showing all catalog preview items.</p>
+        <div class="grid" id="catalog-grid">
+          <article class="pcard" data-category="Everyday Healthcare">
+            <div class="pcard-media">
+              <img src="assets/frio-hero.jpg" srcset="assets/frio-hero-768.jpg 768w, assets/frio-hero.jpg 1152w" sizes="(max-width: 760px) calc(100vw - 40px), 30vw" width="1152" height="864" alt="FRIO Individual Cooling Wallet in blue" loading="lazy" decoding="async">
+            </div>
+            <div class="pcard-body">
+              <span class="badge">Catalog preview</span>
+              <span class="pcard-cat">Everyday Healthcare</span>
+              <h3>FRIO Individual Cooling Wallet</h3>
+              <p>Evaporative cooling wallet that helps keep insulin and similar pens cool while traveling. No ice or fridge needed.</p>
+              <a class="btn btn-outline" href="#inquire">Wholesale inquiry</a>
+            </div>
+          </article>
+          <article class="pcard" data-category="Everyday Healthcare">
+            <div class="pcard-media">
+              <img src="assets/shotblocker.jpg" srcset="assets/shotblocker-768.jpg 768w, assets/shotblocker.jpg 1152w" sizes="(max-width: 760px) calc(100vw - 40px), 30vw" width="1152" height="864" alt="Bionix ShotBlocker injection aid pack" loading="lazy" decoding="async">
+            </div>
+            <div class="pcard-body">
+              <span class="badge">Catalog preview</span>
+              <span class="pcard-cat">Everyday Healthcare</span>
+              <h3>Bionix ShotBlocker Injection Aid</h3>
+              <p>Drug free injection aid pressed on the skin to help make shots feel easier. Preview listing for home and clinic buyers.</p>
+              <a class="btn btn-outline" href="#inquire">Wholesale inquiry</a>
+            </div>
+          </article>
+          <article class="pcard" data-category="Healthcare Accessories">
+            <div class="pcard-media">
+              <img src="assets/skingrip-libre3.jpg" srcset="assets/skingrip-libre3-768.jpg 768w, assets/skingrip-libre3.jpg 1152w" sizes="(max-width: 760px) calc(100vw - 40px), 30vw" width="1152" height="864" alt="Skin Grip Libre 3 CGM patches" loading="lazy" decoding="async">
+            </div>
+            <div class="pcard-body">
+              <span class="badge">Catalog preview</span>
+              <span class="pcard-cat">Healthcare Accessories</span>
+              <h3>Skin Grip Libre 3 CGM Patches</h3>
+              <p>Adhesive patches that help keep a Libre 3 glucose monitor in place through daily wear, showers, and activity.</p>
+              <a class="btn btn-outline" href="#inquire">Wholesale inquiry</a>
+            </div>
+          </article>
+          <article class="pcard" data-category="Healthcare Accessories">
+            <div class="pcard-media">
+              <img src="assets/skingrip-g7.jpg" srcset="assets/skingrip-g7-768.jpg 768w, assets/skingrip-g7.jpg 1152w" sizes="(max-width: 760px) calc(100vw - 40px), 30vw" width="1152" height="864" alt="Skin Grip Dexcom G7 and Stelo CGM patches" loading="lazy" decoding="async">
+            </div>
+            <div class="pcard-body">
+              <span class="badge">Catalog preview</span>
+              <span class="pcard-cat">Healthcare Accessories</span>
+              <h3>Skin Grip Dexcom G7 and Stelo CGM Patches</h3>
+              <p>Adhesive patches made to help keep Dexcom G7 or Stelo glucose monitors secure during daily wear.</p>
+              <a class="btn btn-outline" href="#inquire">Wholesale inquiry</a>
+            </div>
+          </article>
+          <article class="pcard" data-category="First Aid">
+            <div class="pcard-media"><div class="pcard-fallback">First Aid</div></div>
+            <div class="pcard-body">
+              <span class="badge">Catalog preview</span>
+              <span class="pcard-cat">First Aid</span>
+              <h3>Compact Home First Aid Kit</h3>
+              <p>A practical kit preview for homes, offices, and small clinics that need everyday first aid essentials on hand.</p>
+              <a class="btn btn-outline" href="#inquire">Wholesale inquiry</a>
+            </div>
+          </article>
+          <article class="pcard" data-category="First Aid">
+            <div class="pcard-media"><div class="pcard-fallback">Wound Care</div></div>
+            <div class="pcard-body">
+              <span class="badge">Catalog preview</span>
+              <span class="pcard-cat">First Aid</span>
+              <h3>Sterile Gauze and Wound Care Pack</h3>
+              <p>Preview listing for sterile gauze, wraps, and basic wound care supplies used at home and in clinics.</p>
+              <a class="btn btn-outline" href="#inquire">Wholesale inquiry</a>
+            </div>
+          </article>
+          <article class="pcard" data-category="Everyday Healthcare">
+            <div class="pcard-media"><div class="pcard-fallback">Diagnostics</div></div>
+            <div class="pcard-body">
+              <span class="badge">Catalog preview</span>
+              <span class="pcard-cat">Everyday Healthcare</span>
+              <h3>Digital Thermometer</h3>
+              <p>Home diagnostic preview for fast temperature checks. Also suited to clinic intake and wholesale buyers.</p>
+              <a class="btn btn-outline" href="#inquire">Wholesale inquiry</a>
+            </div>
+          </article>
+          <article class="pcard" data-category="Everyday Healthcare">
+            <div class="pcard-media"><div class="pcard-fallback">Diagnostics</div></div>
+            <div class="pcard-body">
+              <span class="badge">Catalog preview</span>
+              <span class="pcard-cat">Everyday Healthcare</span>
+              <h3>Upper Arm Blood Pressure Monitor</h3>
+              <p>Preview listing for a home and clinic diagnostic device used to check blood pressure.</p>
+              <a class="btn btn-outline" href="#inquire">Wholesale inquiry</a>
+            </div>
+          </article>
+          <article class="pcard" data-category="Professional Medical Equipment">
+            <div class="pcard-media"><div class="pcard-fallback">Clinic Supplies</div></div>
+            <div class="pcard-body">
+              <span class="badge">Catalog preview</span>
+              <span class="pcard-cat">Professional Medical Equipment</span>
+              <h3>Nitrile Exam Gloves</h3>
+              <p>Professional clinic supply preview for exam rooms, pharmacies, and care settings that buy in volume.</p>
+              <a class="btn btn-outline" href="#inquire">Wholesale inquiry</a>
+            </div>
+          </article>
+          <article class="pcard" data-category="Professional Medical Equipment">
+            <div class="pcard-media"><div class="pcard-fallback">Practice Care</div></div>
+            <div class="pcard-body">
+              <span class="badge">Catalog preview</span>
+              <span class="pcard-cat">Professional Medical Equipment</span>
+              <h3>Clinic Supply Starter Pack</h3>
+              <p>Preview assortment of professional clinic supplies for practices preparing wholesale purchasing.</p>
+              <a class="btn btn-outline" href="#inquire">Wholesale inquiry</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        <form class="signup" id="signup-form" action="https://formsubmit.co/ajax/sales@saluenta.com" method="POST" novalidate>
-          <input type="hidden" name="_subject" value="New Saluenta Updates Subscriber">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_template" value="table">
-          <div class="hp" aria-hidden="true">
-            <label for="signup-company">Company</label>
-            <input type="text" id="signup-company" name="_honey" tabindex="-1" autocomplete="off">
+    <section class="section" id="sell">
+      <div class="wrap">
+        <span class="eyebrow">For sellers</span>
+        <h2>Sell on Saluenta</h2>
+        <p class="lead">Saluenta is opening as an independent marketplace. Healthcare brands, distributors, pharmacies, and specialty sellers can apply to list products for retail and wholesale buyers.</p>
+        <div class="terms-grid">
+          <article class="term-card"><strong>Free seller registration and listings</strong><p>Register as a seller and list products at no registration or listing charge.</p></article>
+          <article class="term-card"><strong>Zero mandatory monthly fees</strong><p>There is no required monthly marketplace fee to keep a seller account open.</p></article>
+          <article class="term-card"><strong>10% commission on retail orders</strong><p>Saluenta earns a 10% commission when a retail order is placed through the marketplace.</p></article>
+          <article class="term-card"><strong>5% commission on wholesale orders</strong><p>Wholesale orders carry a 5% commission, so business volume stays efficient for sellers.</p></article>
+          <article class="term-card"><strong>Sellers control their own inventory and fulfillment</strong><p>Sellers manage their own inventory and fulfill their own orders.</p></article>
+          <article class="term-card"><strong>Payouts eligible 7 days after confirmed delivery</strong><p>Seller payouts become eligible 7 days after confirmed delivery.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="inquire">
+      <div class="wrap">
+        <span class="eyebrow">Get in touch</span>
+        <h2>Apply to sell or send a wholesale inquiry</h2>
+        <p class="lead">Both forms go to the Saluenta sales team at sales@saluenta.com. We review seller applications and buyer inquiries by email.</p>
+        <div class="forms-grid">
+          <div class="form-card">
+            <h3>Seller Application</h3>
+            <p class="lead">Tell us about your business and the categories you want to list.</p>
+            <form id="seller-form" action="https://formsubmit.co/sales@saluenta.com" method="POST" novalidate>
+              <input type="hidden" name="_subject" value="New Saluenta Seller Application">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_template" value="table">
+              <div class="hp" aria-hidden="true">
+                <label for="seller-company">Company</label>
+                <input type="text" id="seller-company" name="_honey" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="seller-business">Business name</label>
+                <input id="seller-business" name="business_name" type="text" autocomplete="organization" placeholder="Your business name" required>
+              </div>
+              <div class="field">
+                <label for="seller-type">Business type</label>
+                <select id="seller-type" name="business_type" required>
+                  <option value="">Select a business type</option>
+                  <option>Brand or manufacturer</option>
+                  <option>Distributor</option>
+                  <option>Independent pharmacy</option>
+                  <option>Clinic or practice</option>
+                  <option>Other healthcare seller</option>
+                </select>
+              </div>
+              <div class="field">
+                <span class="lbl">Product categories</span>
+                <div class="check-grid">
+                  <label><input type="checkbox" name="product_categories" value="Everyday Healthcare"> Everyday Healthcare</label>
+                  <label><input type="checkbox" name="product_categories" value="First Aid"> First Aid</label>
+                  <label><input type="checkbox" name="product_categories" value="Professional Medical Equipment"> Professional Medical Equipment</label>
+                  <label><input type="checkbox" name="product_categories" value="Healthcare Accessories"> Healthcare Accessories</label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="seller-website">Website</label>
+                <input id="seller-website" name="website" type="url" inputmode="url" placeholder="https://example.com" autocomplete="url">
+              </div>
+              <div class="field">
+                <label for="seller-email">Work email</label>
+                <input id="seller-email" name="work_email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
+              </div>
+              <div class="field">
+                <label for="seller-notes">Notes</label>
+                <textarea id="seller-notes" name="notes" placeholder="Share the products you want to list and any wholesale details."></textarea>
+              </div>
+              <button class="btn btn-navy btn-big" type="submit" style="margin-top:18px;width:100%">Send seller application</button>
+              <p class="form-msg" role="status" aria-live="polite"></p>
+              <p class="form-note">We use your work email only to review this application. We never sell your information.</p>
+            </form>
           </div>
-          <label class="signup-label" for="signup-email">Email address</label>
-          <div class="signup-row">
-            <input class="signup-input" type="email" id="signup-email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required aria-describedby="signup-msg">
-            <button class="btn btn-ink signup-btn" type="submit">Sign Up</button>
+
+          <div class="form-card">
+            <h3>Buyer and Wholesale Inquiry</h3>
+            <p class="lead">Everyday consumers, pharmacies, clinics, and business buyers can ask about catalog access and wholesale supply.</p>
+            <form id="buyer-form" action="https://formsubmit.co/sales@saluenta.com" method="POST" novalidate>
+              <input type="hidden" name="_subject" value="New Saluenta Buyer Wholesale Inquiry">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_template" value="table">
+              <div class="hp" aria-hidden="true">
+                <label for="buyer-company">Company</label>
+                <input type="text" id="buyer-company" name="_honey" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="buyer-org">Organization or buyer name</label>
+                <input id="buyer-org" name="organization_name" type="text" autocomplete="organization" placeholder="Pharmacy, clinic, or buyer name" required>
+              </div>
+              <div class="field">
+                <label for="buyer-type">Buyer type</label>
+                <select id="buyer-type" name="buyer_type" required>
+                  <option value="">Select a buyer type</option>
+                  <option>Everyday consumer</option>
+                  <option>Pharmacy</option>
+                  <option>Clinic</option>
+                  <option>Other business buyer</option>
+                </select>
+              </div>
+              <div class="field">
+                <span class="lbl">Product categories</span>
+                <div class="check-grid">
+                  <label><input type="checkbox" name="product_categories" value="Everyday Healthcare"> Everyday Healthcare</label>
+                  <label><input type="checkbox" name="product_categories" value="First Aid"> First Aid</label>
+                  <label><input type="checkbox" name="product_categories" value="Professional Medical Equipment"> Professional Medical Equipment</label>
+                  <label><input type="checkbox" name="product_categories" value="Healthcare Accessories"> Healthcare Accessories</label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="buyer-email">Work email</label>
+                <input id="buyer-email" name="work_email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
+              </div>
+              <div class="field">
+                <label for="buyer-notes">Notes</label>
+                <textarea id="buyer-notes" name="notes" placeholder="Tell us the products, quantities, and timing you have in mind."></textarea>
+              </div>
+              <button class="btn btn-teal btn-big" type="submit" style="margin-top:18px;width:100%">Send wholesale inquiry</button>
+              <p class="form-msg" role="status" aria-live="polite"></p>
+              <p class="form-note">Prefer email? Write to <a href="mailto:sales@saluenta.com" style="text-decoration:underline">sales@saluenta.com</a>.</p>
+            </form>
           </div>
-          <p class="signup-msg" id="signup-msg" role="status" aria-live="polite"></p>
-          <p class="signup-note">No spam. You can unsubscribe anytime by replying to any email from us.</p>
-        </form>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer id="site-footer" class="footer"></footer>
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <img src="assets/saluenta-logo-light-transparent.png" alt="Saluenta" width="432" height="101" loading="lazy">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#categories">Categories</a>
+        <a href="#catalog">Catalog</a>
+        <a href="#sell">Sell on Saluenta</a>
+        <a href="#inquire">Inquire</a>
+        <a href="faq.html">FAQ</a>
+        <a href="policies.html">Privacy and terms</a>
+        <a href="mailto:sales@saluenta.com">sales@saluenta.com</a>
+      </nav>
+    </div>
+    <div class="wrap footer-disclaimer">
+      <p>Saluenta is an independent healthcare marketplace. Product information on this site is not medical advice. Saluenta is not an online pharmacy and does not sell prescription drugs.</p>
+    </div>
+    <div class="wrap footer-legal">
+      <p>© 2026 Saluenta. All brand names belong to their owners.</p>
+    </div>
+  </footer>
 
-  <script src="assets/store.js?v=3"></script>
-  <script src="assets/home.js?v=3"></script>
-  <script>
-  (function () {
-    var form = document.getElementById('signup-form');
-    if (!form) return;
-    var input = document.getElementById('signup-email');
-    var btn = form.querySelector('.signup-btn');
-    var msg = document.getElementById('signup-msg');
-    var honey = document.getElementById('signup-company');
-    var ENDPOINT = 'https://formsubmit.co/ajax/sales@saluenta.com';
-    var FALLBACK = 'Something went wrong. Please try again, or email sales@saluenta.com.';
-
-    function show(text, kind) {
-      msg.textContent = text;
-      msg.className = 'signup-msg' + (kind ? ' ' + kind : '');
-    }
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var email = input.value.trim();
-      if (!email) {
-        show('Please enter your email address.', 'err');
-        input.focus();
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        show('Please enter a valid email address, like name@example.com.', 'err');
-        input.focus();
-        return;
-      }
-      if (honey && honey.value) { // bot filled the hidden field
-        form.reset();
-        show("Thanks! You're on the list for Saluenta updates.", 'ok');
-        return;
-      }
-      btn.disabled = true;
-      btn.textContent = 'Joining\u2026';
-      show('', '');
-      var ctrl = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
-      fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          email: email,
-          _subject: 'New Saluenta Updates Subscriber',
-          _captcha: 'false',
-          _template: 'table',
-          _honey: ''
-        }),
-        signal: ctrl ? ctrl.signal : undefined
-      })
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          var ok = d && (d.success === true || d.success === 'true');
-          if (ok) {
-            form.reset();
-            show("Thanks! You're on the list for Saluenta updates.", 'ok');
-          } else {
-            show(FALLBACK, 'err');
-          }
-        })
-        .catch(function () { show(FALLBACK, 'err'); })
-        .then(function () {
-          clearTimeout(timer);
-          btn.disabled = false;
-          btn.textContent = 'Sign Up';
-        });
-    });
-  })();
-  </script>
+  <script src="assets/marketplace.js"></script>
 </body>
 </html>
